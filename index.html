@@ -15,6 +15,7 @@
 <style>
 :root{--bg:#0a0d0c;--card:#121715;--card2:#171d1a;--ink:#eef3f0;--muted:#93a29b;--line:#232b27;--brand:#2fd47a;--brand2:#22a862;--on-brand:#04210f;--field:#0f1412;--fieldline:#2f3a35;--warnbg:#2a2410;--warnline:#7d6414;--lowtxt:#f5c24a;--bad:#ef5a50}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.4;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .appbar{position:sticky;top:0;z-index:20;background:rgba(10,13,12,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top))}
@@ -121,12 +122,22 @@ a{color:var(--brand)}
 .applist .chip{min-height:44px}
 .plat{border:1px solid var(--line);border-radius:14px;padding:4px 12px 12px;margin:10px 0}
 .plat .ph{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:800}
+.locked{position:relative}
+.locked .blurme{filter:blur(6px);opacity:.55;pointer-events:none;user-select:none}
+.lockover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;gap:4px}
+.lockover b{font-size:18px}
+.lockbtn{background:none;border:0;color:var(--brand);font-weight:800;padding:0;margin:0;min-height:0;font-size:15px}
+.probadge{font-size:12px;font-weight:900;letter-spacing:.06em;padding:4px 9px;border-radius:999px;background:#173a28;color:var(--brand);border:1px solid #2a6b47;cursor:pointer;min-height:0;margin:0}
+.feat{list-style:none;padding:0;margin:14px 0}
+.feat li{padding:7px 0 7px 30px;position:relative;border-bottom:1px solid var(--line)}
+.feat li:before{content:"✓";position:absolute;left:4px;color:var(--brand);font-weight:900}
+.price{font-size:30px;font-weight:900;margin:6px 0 0}
 @media (max-width:360px){.hero .big{font-size:44px}.val{font-size:22px}h1{font-size:34px}.brand{font-size:20px}}
 </style>
 </head>
 <body>
 
-<header class="appbar"><div class="brand">Miles &amp; <em>Money</em></div><span class="who" id="who"></span></header>
+<header class="appbar"><div class="brand">Miles &amp; <em>Money</em></div><span class="who" id="who"></span><button class="probadge" id="proBadge" data-pro="1"></button></header>
 
 <main>
 
@@ -172,10 +183,11 @@ a{color:var(--brand)}
     <div id="oApps"></div>
   </div>
 
-  <div class="card">
+  <div class="card" id="c8">
     <h3>Last 8 weeks</h3>
     <div class="note" id="o8Note">Weekly take-home after costs.</div>
     <div class="bars" id="o8"></div>
+    <div class="lockover" id="c8lock" hidden><b>See your last 8 weeks</b><span class="muted">Spot your best weeks and keep earnings steady.</span><button data-pro="1">Unlock with Pro</button></div>
   </div>
 
   <div class="card">
@@ -183,6 +195,7 @@ a{color:var(--brand)}
     <div id="oRecent"></div>
   </div>
 
+  <div id="trialNudge" class="card warn" style="display:none"></div>
   <div id="nudge" class="card warn" style="display:none">
     <b>Back up your data.</b> <span id="nudgeTxt"></span><br>
     <button class="sm" id="nudgeBtn">Download backup now</button>
@@ -245,7 +258,12 @@ a{color:var(--brand)}
 
   <div class="card" id="deadlineCard"></div>
 
-  <div class="card">
+  <div class="card" id="taxLock" hidden>
+    <h3>Know your tax bill before January</h3>
+    <ul class="feat"><li>Tax and National Insurance estimate from your days</li><li>Mileage rate vs real costs: which saves more</li><li>£1,000 trading allowance checked for you</li><li>Quarterly figures for Making Tax Digital</li></ul>
+    <button data-pro="1">Unlock with Pro</button>
+  </div>
+  <div class="card" id="taxEst">
     <h3>Estimate my tax</h3>
     <label for="xYear">Tax year</label>
     <select id="xYear"></select>
@@ -263,7 +281,7 @@ a{color:var(--brand)}
     <div id="xOut"></div>
   </div>
 
-  <div class="card">
+  <div class="card" id="taxMtd">
     <h3>Quarterly figures</h3>
     <div class="note">For Making Tax Digital. From April 2026 it applies if your self-employed and property income was over £50,000, from April 2027 over £30,000 and from April 2028 over £20,000. Miles &amp; Money is not HMRC-recognised software, but these totals are ready to copy into one that is.</div>
     <div id="mtd"></div>
@@ -281,6 +299,9 @@ a{color:var(--brand)}
 <!-- ================= MORE ================= -->
 <section id="t-more" class="tab" aria-label="More">
   <h1>More</h1>
+
+  <h2>Miles &amp; Money Pro</h2>
+  <div class="card" id="proCard"></div>
 
   <h2>Your settings</h2>
   <div class="card">
@@ -310,7 +331,8 @@ a{color:var(--brand)}
   </div>
 
   <h2>Receipts</h2>
-  <div class="card">
+  <div class="card" id="recLock" hidden><b>Snap receipts with Pro</b><div class="note">Keep a photo of every parking ticket, phone holder and car wash, ready for HMRC.</div><button data-pro="1">Unlock with Pro</button></div>
+  <div class="card" id="recCard">
     <div class="grid">
       <div><label for="rDate">Date</label><input id="rDate" type="date"></div>
       <div><label for="rLbl">What for</label><input id="rLbl" type="text" maxlength="80" placeholder="e.g. Phone holder"></div>
@@ -362,10 +384,10 @@ a{color:var(--brand)}
       <p>If your costs are small, you can take £1,000 off your earnings instead of claiming costs. The Tax tab picks whichever is better for you. If you earn £1,000 or less in a tax year from self-employment, you normally do not need to tell HMRC.</p>
     </details>
     <details><summary>Where is my data? (privacy)</summary>
-      <p>Only on this device, in this browser. No account, no tracking, no adverts, and nothing is sent to us or anyone else. If you change phone or clear your browser data you lose it, so download a backup every week and restore it on the new device.</p>
+      <p>Only on this device, in this browser. No account, no tracking, no adverts, and your days are never sent to us or anyone else. If you buy Pro, only your licence key is checked with our payment provider, Lemon Squeezy. If you change phone or clear your browser data you lose it, so download a backup every week and restore it on the new device.</p>
     </details>
   </div>
-  <div class="foot">Miles &amp; Money gives estimates only. Check GOV.UK or an accountant before relying on them.<br><button class="link" id="btnSetupAgain">Run quick setup again</button></div>
+  <div class="foot">Miles &amp; Money gives estimates only. Check GOV.UK or an accountant before relying on them.<br><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <button class="link" id="btnSetupAgain">Run quick setup again</button></div>
 </section>
 
 </main>
@@ -404,6 +426,32 @@ a{color:var(--brand)}
   </div>
 </div>
 
+<div class="modal" id="pro" hidden role="dialog" aria-modal="true" aria-labelledby="proTitle">
+  <div class="sheet">
+    <h2 id="proTitle">Miles &amp; Money <span style="color:var(--brand)">Pro</span></h2>
+    <div class="muted" id="proStatus"></div>
+    <ul class="feat">
+      <li><b>Which app pays best</b>: real £ per hour for every app</li>
+      <li><b>Month and tax year</b> totals, plus your last 8 weeks</li>
+      <li><b>Tax estimate</b>: income tax and NI worked out from your days</li>
+      <li><b>Making Tax Digital</b> quarterly figures</li>
+      <li><b>Receipt photos</b> kept with your records</li>
+    </ul>
+    <div id="proBuyBox">
+      <div class="price" id="proPrice"></div>
+      <div class="note" id="proPriceNote"></div>
+      <button id="proBuy">Get Pro</button>
+    </div>
+    <label for="proKey">Already bought? Enter your licence key</label>
+    <input id="proKey" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="From your purchase email">
+    <button class="alt" id="proAct">Activate</button>
+    <div class="note" id="proMsg" role="status"></div>
+    <button class="alt" id="proClose">Not now</button>
+    <div class="note small" style="margin-top:10px">Free forever: logging days, this week and last week, fuel diary, backups and CSV downloads. Your data is never locked away.</div>
+    <div style="margin-top:10px"><button class="link" id="proRemove" hidden>Remove Pro from this device</button></div>
+  </div>
+</div>
+
 <noscript><div style="padding:20px">Miles &amp; Money needs JavaScript. Please turn it on in your browser.</div></noscript>
 
 <script>
@@ -414,6 +462,17 @@ var DEFAULT_RULES = {
   ni4Lower: 12570, ni4Upper: 50270, ni4Main: 6, ni4Extra: 2,
   carFirst: 55, carRest: 25, bike: 24, firstMiles: 10000,
   tradingAllowance: 1000, minWage: 12.71
+};
+/* ===== Pro settings: fill these in from your Lemon Squeezy dashboard (see LAUNCH.md) ===== */
+var PRO = {
+  checkoutUrl: "",          /* Lemon Squeezy checkout link for the Pro product */
+  storeId: 0,               /* Settings > Stores: your store's number */
+  productId: 0,             /* Products > Pro: the product's number */
+  proxyUrl: "",             /* optional: your Cloudflare Worker address, see worker/licence-proxy.js */
+  price: "£2.99 a month",
+  priceNote: "or £24.99 a year. Cancel any time.",
+  trialDays: 14,
+  recheckDays: 3
 };
 var PLATFORMS = ["Uber Eats", "Deliveroo", "Just Eat", "Amazon Flex", "Evri", "DPD / courier", "Stuart", "Gophr", "Other"];
 var PLAT_COLOUR = { "Uber Eats": "#2fd47a", "Deliveroo": "#00ccbc", "Just Eat": "#ff8000", "Amazon Flex": "#ffb020", "Evri": "#4c8dff", "DPD / courier": "#e5534b", "Stuart": "#a07bff", "Gophr": "#ff6fb1", "Other": "#8a948f" };
@@ -581,11 +640,23 @@ function validBackup(o) {
   if (o.recs && !Array.isArray(o.recs)) return false;
   return o.days.every(function (d) { return d && isDate(d.date); });
 }
+function trialDaysLeft(startIso, days, now) {
+  if (!isDate(startIso)) return 0;
+  var end = addDays(parseISO(startIso), days), t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.max(0, Math.round((end - t) / 86400000));
+}
+/* a licence only counts if Lemon Squeezy says so AND it belongs to this store and product */
+function licenceMatches(j, cfg) {
+  if (!j || typeof j !== "object" || !j.meta) return false;
+  if (cfg.storeId && Number(j.meta.store_id) !== Number(cfg.storeId)) return false;
+  if (cfg.productId && Number(j.meta.product_id) !== Number(cfg.productId)) return false;
+  return true;
+}
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 function normPlat(k) { k = OLD_PLAT[k] || k; return PLATFORMS.indexOf(k) >= 0 ? k : null; }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { DEFAULT_RULES: DEFAULT_RULES, PLATFORMS: PLATFORMS, num: num, r2: r2, money: money, isoOf: isoOf, parseISO: parseISO, isDate: isDate, addDays: addDays, addMonths: addMonths, weekStart: weekStart, taxYearRange: taxYearRange, periodRange: periodRange, inRange: inRange, inTaxYear: inTaxYear, mtdQuarters: mtdQuarters, mileageClaim: mileageClaim, incomeTax: incomeTax, class4: class4, estimateTax: estimateTax, dayHours: dayHours, dayTotals: dayTotals, sumDays: sumDays, daysIn: daysIn, perHour: perHour, byPlatform: byPlatform, weeklySeries: weeklySeries, fillCost: fillCost, cheapest: cheapest, csvCell: csvCell, toCsv: toCsv, validBackup: validBackup, esc: esc, normPlat: normPlat, shortDate: shortDate, longDate: longDate };
+  module.exports = { DEFAULT_RULES: DEFAULT_RULES, PLATFORMS: PLATFORMS, num: num, r2: r2, money: money, isoOf: isoOf, parseISO: parseISO, isDate: isDate, addDays: addDays, addMonths: addMonths, weekStart: weekStart, taxYearRange: taxYearRange, periodRange: periodRange, inRange: inRange, inTaxYear: inTaxYear, mtdQuarters: mtdQuarters, mileageClaim: mileageClaim, incomeTax: incomeTax, class4: class4, estimateTax: estimateTax, dayHours: dayHours, dayTotals: dayTotals, sumDays: sumDays, daysIn: daysIn, perHour: perHour, byPlatform: byPlatform, weeklySeries: weeklySeries, fillCost: fillCost, cheapest: cheapest, csvCell: csvCell, toCsv: toCsv, validBackup: validBackup, esc: esc, normPlat: normPlat, trialDaysLeft: trialDaysLeft, licenceMatches: licenceMatches, shortDate: shortDate, longDate: longDate };
 }
 
 /* ===== Miles & Money: app ===== */
@@ -608,6 +679,95 @@ if (typeof module !== "undefined" && module.exports) {
   ];
   var PLACES = [["Food", "food"], ["Cafe", "cafe"], ["Toilets", "public toilets"], ["Fuel", "petrol station"], ["EV charging", "EV charging"], ["Parking", "parking"], ["Van & lorry parking", "lorry park"], ["Motorway services", "motorway services"]];
   S = freshState();
+
+  /* ---------- Pro ---------- */
+  var PKEY = "milesmoney.pro", P = { key: "", inst: "", ok: false, checked: 0, trial: "", lapsed: false };
+  var inPlayApp = false;
+  try { if (document.referrer.indexOf("android-app://") === 0) sessionStorage.setItem("mm.play", "1"); inPlayApp = sessionStorage.getItem("mm.play") === "1"; } catch (e) { }
+  function loadPro() { try { var o = JSON.parse(localStorage.getItem(PKEY) || "{}"); for (var k in P) if (k in o) P[k] = o[k]; } catch (e) { } }
+  function savePro() { try { localStorage.setItem(PKEY, JSON.stringify(P)); } catch (e) { } }
+  function trialLeft() { return trialDaysLeft(P.trial, PRO.trialDays, new Date()); }
+  function isPro() { return P.ok || trialLeft() > 0; }
+  function lsCall(action, params, cb) {
+    var urls = [];
+    if (PRO.proxyUrl) urls.push(PRO.proxyUrl.replace(/\/+$/, "") + "/" + action);
+    urls.push("https://api.lemonsqueezy.com/v1/licenses/" + action);
+    var body = Object.keys(params).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]); }).join("&");
+    (function tryUrl(i) {
+      if (i >= urls.length) return cb("network", null);
+      fetch(urls[i], { method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/x-www-form-urlencoded" }, body: body })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { cb(null, j); })
+        .catch(function () { tryUrl(i + 1); });
+    })(0);
+  }
+  function activatePro() {
+    var key = $("proKey").value.trim();
+    if (key.length < 8) { $("proMsg").textContent = "Paste the licence key from your purchase email."; return; }
+    $("proAct").disabled = true; $("proMsg").textContent = "Checking your key…";
+    lsCall("activate", { license_key: key, instance_name: "Miles & Money " + (navigator.platform || "phone") + " " + todayISO() }, function (err, j) {
+      $("proAct").disabled = false;
+      if (err) { $("proMsg").textContent = "Could not reach the licence server. Check your internet connection and try again."; return; }
+      if (!j || !j.activated) { $("proMsg").textContent = (j && j.error) ? "That key did not work: " + j.error : "That key did not work. Check it and try again."; return; }
+      if (!licenceMatches(j, PRO)) {
+        $("proMsg").textContent = "That key is for a different product.";
+        if (j.instance) lsCall("deactivate", { license_key: key, instance_id: j.instance.id }, function () { });
+        return;
+      }
+      P.key = key; P.inst = j.instance ? j.instance.id : ""; P.ok = true; P.lapsed = false; P.checked = Date.now(); savePro();
+      $("proKey").value = ""; $("proMsg").textContent = ""; closePro(); renderAll(); renderPro();
+      toast("Pro is on. Thank you for supporting Miles & Money!", 5000);
+    });
+  }
+  function recheckPro() {
+    if (!P.key || !P.inst || (navigator.onLine === false)) return;
+    if (Date.now() - num(P.checked) < PRO.recheckDays * 86400000) return;
+    lsCall("validate", { license_key: P.key, instance_id: P.inst }, function (err, j) {
+      if (err || !j) return; /* offline or server down: keep Pro, check again later */
+      if (j.valid && licenceMatches(j, PRO)) { P.ok = true; P.lapsed = false; P.checked = Date.now(); }
+      else if (j.valid === false || !licenceMatches(j, PRO)) { P.ok = false; P.lapsed = true; P.checked = Date.now(); }
+      savePro(); renderAll(); renderPro();
+    });
+  }
+  function removePro() {
+    if (!window.confirm("Remove Pro from this device? You can activate the same key again later.")) return;
+    var key = P.key, inst = P.inst;
+    if (key && inst) lsCall("deactivate", { license_key: key, instance_id: inst }, function () { });
+    P.key = ""; P.inst = ""; P.ok = false; P.lapsed = false; savePro(); closePro(); renderAll(); renderPro();
+  }
+  function proStatusText() {
+    if (P.ok) return "Pro is active on this device.";
+    if (P.lapsed) return "Your Pro licence is no longer active (ended or refunded). Renew to keep the Pro features.";
+    var t = trialLeft();
+    if (t > 0) return "Free trial: " + t + (t === 1 ? " day" : " days") + " of Pro left.";
+    return "You are on the free version.";
+  }
+  function openPro() {
+    $("proStatus").textContent = proStatusText();
+    $("proPrice").textContent = PRO.price; $("proPriceNote").textContent = PRO.priceNote;
+    $("proBuyBox").hidden = P.ok || inPlayApp;
+    $("proRemove").hidden = !P.ok;
+    $("proMsg").textContent = ""; $("pro").hidden = false;
+  }
+  function closePro() { $("pro").hidden = true; }
+  function buyPro() {
+    if (!PRO.checkoutUrl) { toast("Pro sales open soon."); return; }
+    window.open(PRO.checkoutUrl, "_blank", "noopener");
+    $("proMsg").textContent = "After paying, your licence key arrives by email. Paste it above and tap Activate.";
+  }
+  function renderPro() {
+    var pro = isPro(), t = trialLeft();
+    $("proBadge").textContent = P.ok ? "PRO" : (t > 0 ? "TRIAL " + t + "D" : "GET PRO");
+    $("proBadge").setAttribute("aria-label", proStatusText());
+    $("proCard").innerHTML = '<div><b>' + esc(proStatusText()) + '</b></div><div class="note">' + (P.ok ? "Thank you. Licence key ends …" + esc(P.key.slice(-4)) + "." : "Real £ per hour by app, month and tax-year totals, tax estimate, quarterly figures and receipt photos.") + '</div><button ' + (P.ok ? 'class="alt" ' : "") + 'data-pro="1">' + (P.ok ? "Manage Pro" : "See Pro") + "</button>";
+    $("taxLock").hidden = pro; $("taxEst").hidden = !pro; $("taxMtd").hidden = !pro;
+    $("recLock").hidden = pro; $("recCard").hidden = !pro;
+    var tn = $("trialNudge");
+    if (!P.ok && P.trial && t <= 3) {
+      tn.style.display = "";
+      tn.innerHTML = (t > 0 ? "<b>Your Pro trial ends in " + t + (t === 1 ? " day" : " days") + ".</b> " : "<b>Your Pro trial has ended.</b> ") + "Keep real £ per hour by app, tax estimates and more. Your days stay free forever.<br><button class=\"sm\" data-pro=\"1\">See Pro</button>";
+    } else tn.style.display = "none";
+  }
 
   function today() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
   function todayISO() { return isoOf(new Date()); }
@@ -739,7 +899,8 @@ if (typeof module !== "undefined" && module.exports) {
     $("dSub").textContent = lead + shortDate(r.start, true) + " – " + shortDate(endShow, true) + (isToday ? "" : " · tap for today");
     $("dCard").setAttribute("aria-label", isToday ? "Showing today" : "Go back to today");
     var cs = document.querySelectorAll("#pChips .chip");
-    for (var i = 0; i < cs.length; i++) { var on = cs[i].getAttribute("data-p") === period; cs[i].classList.toggle("on", on); cs[i].setAttribute("aria-selected", on ? "true" : "false"); }
+    var names = { week: "This week", last: "Last week", month: "Month", taxyear: "Tax year" };
+    for (var i = 0; i < cs.length; i++) { var pk = cs[i].getAttribute("data-p"); cs[i].textContent = names[pk] + ((pk === "month" || pk === "taxyear") && !isPro() ? " 🔒" : ""); var on = pk === period; cs[i].classList.toggle("on", on); cs[i].setAttribute("aria-selected", on ? "true" : "false"); }
   }
   function shiftPeriod(dir) {
     if (period === "month") sel = addMonths(sel, dir);
@@ -748,6 +909,7 @@ if (typeof module !== "undefined" && module.exports) {
     renderOverview();
   }
   function renderOverview() {
+    if (!isPro() && (period === "month" || period === "taxyear")) period = "week";
     var name = S.profile.name;
     $("hello").textContent = name ? helloWord() + ", " + name : "Welcome";
     $("who").textContent = "";
@@ -780,6 +942,7 @@ if (typeof module !== "undefined" && module.exports) {
     if (anyEarn) list.sort(function (a, b) { return ((bp[b] || {}).earn || 0) - ((bp[a] || {}).earn || 0); });
     $("oApps").innerHTML = list.map(function (p) {
       var x = bp[p] || { earn: 0, hours: 0 }, rate = x.hours > 0 ? money(x.earn / x.hours) + "/h" : "—";
+      if (!isPro() && x.hours > 0) rate = '<button class="lockbtn" data-pro="1">🔒 £/h with Pro</button>';
       return '<div class="app">' + dot(p) + '<div class="nm"><b>' + esc(p) + '</b><span class="muted">' + hrs(x.hours) + ' worked</span></div><div class="rt"><b>' + rate + '</b><span class="muted">' + money(x.earn) + ' earned</span></div></div>';
     }).join("") + (anyEarn ? '<div class="note small" style="margin-top:8px">Rate is earnings per hour on that app, before costs.</div>' : "");
 
@@ -794,6 +957,7 @@ if (typeof module !== "undefined" && module.exports) {
     var avg = 0, worked = ser.filter(function (x) { return x.worked; });
     worked.forEach(function (x) { avg += x.profit; });
     $("o8Note").textContent = "Weekly take-home after costs, weeks starting Monday." + (worked.length ? " Average " + money(avg / worked.length) + " a week worked." : "");
+    var lock8 = !isPro(); $("c8").classList.toggle("locked", lock8); $("o8").classList.toggle("blurme", lock8); $("o8Note").classList.toggle("blurme", lock8); $("c8lock").hidden = !lock8;
 
     /* recent */
     var rec = sortedDays().slice(0, 5);
@@ -1139,11 +1303,13 @@ if (typeof module !== "undefined" && module.exports) {
     download("miles-and-money-days-" + todayISO() + ".csv", String.fromCharCode(65279) + toCsv(S.days, S.taxPct), "text/csv");
   }
 
-  function renderAll() { renderOverview(); renderDays(); renderFuel(); renderRecs(); renderSettings(); liveTotals(); showBackupMsg(); if ($("t-tax").classList.contains("on")) renderTaxExtras(); }
+  function renderAll() { renderPro(); renderOverview(); renderDays(); renderFuel(); renderRecs(); renderSettings(); liveTotals(); showBackupMsg(); if ($("t-tax").classList.contains("on")) renderTaxExtras(); }
 
   /* ---------- start ---------- */
   function init() {
     var hadData = load();
+    loadPro();
+    if (!P.trial) { P.trial = todayISO(); savePro(); }
     if (hadData) save(); /* moves older DriverLedger data to the new key */
     buildRules(); buildYearSelect();
     $("placeGrid").innerHTML = PLACES.map(function (p, i) { return '<button class="alt sm" data-place="' + i + '">' + esc(p[0]) + "</button>"; }).join("");
@@ -1188,7 +1354,12 @@ if (typeof module !== "undefined" && module.exports) {
     $("dPrev").onclick = function () { shiftPeriod(-1); };
     $("dNext").onclick = function () { shiftPeriod(1); };
     $("dCard").onclick = function () { sel = today(); renderOverview(); };
-    $("pChips").addEventListener("click", function (e) { var b = e.target.closest("[data-p]"); if (!b) return; period = b.getAttribute("data-p"); renderOverview(); });
+    $("pChips").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-p]"); if (!b) return;
+      var want = b.getAttribute("data-p");
+      if ((want === "month" || want === "taxyear") && !isPro()) { openPro(); return; }
+      period = want; renderOverview();
+    });
 
     $("t-add").addEventListener("input", liveTotals);
     $("btnSave").onclick = saveDay;
@@ -1252,6 +1423,12 @@ if (typeof module !== "undefined" && module.exports) {
       setEditing(null); buildPlatForm(); clearForm(false); fillRules(); renderAll(); toast("Everything deleted."); openSetup();
     };
     $("btnSetupAgain").onclick = openSetup;
+    document.body.addEventListener("click", function (e) { var b = e.target.closest ? e.target.closest("[data-pro]") : null; if (b) { e.preventDefault(); openPro(); } });
+    $("proBuy").onclick = buyPro; $("proAct").onclick = activatePro; $("proClose").onclick = closePro; $("proRemove").onclick = removePro;
+    $("proKey").addEventListener("keydown", function (e) { if (e.key === "Enter") activatePro(); });
+    $("pro").addEventListener("click", function (e) { if (e.target === $("pro")) closePro(); });
+    recheckPro();
+    window.addEventListener("online", recheckPro);
 
     $("suNext").onclick = setupNext;
     $("suSkip").onclick = function () { finishSetup(); };
@@ -1262,7 +1439,7 @@ if (typeof module !== "undefined" && module.exports) {
       if (i >= 0) suPicked.splice(i, 1); else suPicked.push(p);
       appChips("suApps", suPicked);
     });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("setup").hidden) finishSetup(); });
+    document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; if (!$("pro").hidden) closePro(); else if (!$("setup").hidden) finishSetup(); });
     document.addEventListener("visibilitychange", function () { if (!document.hidden) { var t = today(); var was = $("fDate").getAttribute("data-day"); if (isoOf(t) !== was) { if (isoOf(sel) === was) sel = t; $("fDate").setAttribute("data-day", isoOf(t)); renderOverview(); } } });
     $("fDate").setAttribute("data-day", todayISO());
   }
