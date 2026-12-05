@@ -384,7 +384,7 @@ a{color:var(--brand)}
       <p>If your costs are small, you can take £1,000 off your earnings instead of claiming costs. The Tax tab picks whichever is better for you. If you earn £1,000 or less in a tax year from self-employment, you normally do not need to tell HMRC.</p>
     </details>
     <details><summary>Where is my data? (privacy)</summary>
-      <p>Only on this device, in this browser. No account, no tracking, no adverts, and your days are never sent to us or anyone else. If you buy Pro, only your licence key is checked with our payment provider, Lemon Squeezy. If you change phone or clear your browser data you lose it, so download a backup every week and restore it on the new device.</p>
+      <p>Only on this device, in this browser. No account, no tracking, no adverts, and your days are never sent to us or anyone else. If you buy Pro, only your licence key is checked with our payment provider, Polar. If you change phone or clear your browser data you lose it, so download a backup every week and restore it on the new device.</p>
     </details>
   </div>
   <div class="foot">Miles &amp; Money gives estimates only. Check GOV.UK or an accountant before relying on them.<br><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <button class="link" id="btnSetupAgain">Run quick setup again</button></div>
@@ -463,11 +463,12 @@ var DEFAULT_RULES = {
   carFirst: 55, carRest: 25, bike: 24, firstMiles: 10000,
   tradingAllowance: 1000, minWage: 12.71
 };
-/* ===== Pro settings: fill these in from your Lemon Squeezy dashboard (see LAUNCH.md) ===== */
+/* ===== Pro settings: fill these in from your Polar dashboard (see LAUNCH.md) ===== */
 var PRO = {
-  checkoutUrl: "",          /* Lemon Squeezy checkout link for the Pro product */
-  storeId: 0,               /* Settings > Stores: your store's number */
-  productId: 0,             /* Products > Pro: the product's number */
+  checkoutUrl: "",          /* Polar checkout link for the Pro product */
+  organizationId: "",       /* Polar > Settings: your Organization ID */
+  benefitId: "",            /* Polar > Benefits > your licence key benefit: its ID (optional, recommended) */
+  sandbox: false,           /* true while testing with Polar's sandbox (test payments) */
   proxyUrl: "",             /* optional: your Cloudflare Worker address, see worker/licence-proxy.js */
   price: "£2.99 a month",
   priceNote: "or £24.99 a year. Cancel any time.",
@@ -645,18 +646,19 @@ function trialDaysLeft(startIso, days, now) {
   var end = addDays(parseISO(startIso), days), t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   return Math.max(0, Math.round((end - t) / 86400000));
 }
-/* a licence only counts if Lemon Squeezy says so AND it belongs to this store and product */
-function licenceMatches(j, cfg) {
-  if (!j || typeof j !== "object" || !j.meta) return false;
-  if (cfg.storeId && Number(j.meta.store_id) !== Number(cfg.storeId)) return false;
-  if (cfg.productId && Number(j.meta.product_id) !== Number(cfg.productId)) return false;
+/* a Polar licence key only counts if it is granted, not expired, from this organisation and (if set) for the Pro benefit */
+function licenceOk(lk, cfg, now) {
+  if (!lk || typeof lk !== "object" || lk.status !== "granted") return false;
+  if (cfg.organizationId && lk.organization_id && lk.organization_id !== cfg.organizationId) return false;
+  if (cfg.benefitId && lk.benefit_id !== cfg.benefitId) return false;
+  if (lk.expires_at && new Date(lk.expires_at) <= now) return false;
   return true;
 }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 function normPlat(k) { k = OLD_PLAT[k] || k; return PLATFORMS.indexOf(k) >= 0 ? k : null; }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { DEFAULT_RULES: DEFAULT_RULES, PLATFORMS: PLATFORMS, num: num, r2: r2, money: money, isoOf: isoOf, parseISO: parseISO, isDate: isDate, addDays: addDays, addMonths: addMonths, weekStart: weekStart, taxYearRange: taxYearRange, periodRange: periodRange, inRange: inRange, inTaxYear: inTaxYear, mtdQuarters: mtdQuarters, mileageClaim: mileageClaim, incomeTax: incomeTax, class4: class4, estimateTax: estimateTax, dayHours: dayHours, dayTotals: dayTotals, sumDays: sumDays, daysIn: daysIn, perHour: perHour, byPlatform: byPlatform, weeklySeries: weeklySeries, fillCost: fillCost, cheapest: cheapest, csvCell: csvCell, toCsv: toCsv, validBackup: validBackup, esc: esc, normPlat: normPlat, trialDaysLeft: trialDaysLeft, licenceMatches: licenceMatches, shortDate: shortDate, longDate: longDate };
+  module.exports = { DEFAULT_RULES: DEFAULT_RULES, PLATFORMS: PLATFORMS, num: num, r2: r2, money: money, isoOf: isoOf, parseISO: parseISO, isDate: isDate, addDays: addDays, addMonths: addMonths, weekStart: weekStart, taxYearRange: taxYearRange, periodRange: periodRange, inRange: inRange, inTaxYear: inTaxYear, mtdQuarters: mtdQuarters, mileageClaim: mileageClaim, incomeTax: incomeTax, class4: class4, estimateTax: estimateTax, dayHours: dayHours, dayTotals: dayTotals, sumDays: sumDays, daysIn: daysIn, perHour: perHour, byPlatform: byPlatform, weeklySeries: weeklySeries, fillCost: fillCost, cheapest: cheapest, csvCell: csvCell, toCsv: toCsv, validBackup: validBackup, esc: esc, normPlat: normPlat, trialDaysLeft: trialDaysLeft, licenceOk: licenceOk, shortDate: shortDate, longDate: longDate };
 }
 
 /* ===== Miles & Money: app ===== */
@@ -688,51 +690,63 @@ if (typeof module !== "undefined" && module.exports) {
   function savePro() { try { localStorage.setItem(PKEY, JSON.stringify(P)); } catch (e) { } }
   function trialLeft() { return trialDaysLeft(P.trial, PRO.trialDays, new Date()); }
   function isPro() { return P.ok || trialLeft() > 0; }
-  function lsCall(action, params, cb) {
-    var urls = [];
+  /* Polar customer-portal licence API: made for apps, needs no secret, only the key and your organisation ID */
+  function polarCall(action, payload, cb) {
+    var urls = [], base = PRO.sandbox ? "https://sandbox-api.polar.sh" : "https://api.polar.sh";
     if (PRO.proxyUrl) urls.push(PRO.proxyUrl.replace(/\/+$/, "") + "/" + action);
-    urls.push("https://api.lemonsqueezy.com/v1/licenses/" + action);
-    var body = Object.keys(params).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]); }).join("&");
+    urls.push(base + "/v1/customer-portal/license-keys/" + action);
+    payload.organization_id = PRO.organizationId;
     (function tryUrl(i) {
-      if (i >= urls.length) return cb("network", null);
-      fetch(urls[i], { method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/x-www-form-urlencoded" }, body: body })
-        .then(function (r) { return r.json(); })
-        .then(function (j) { cb(null, j); })
+      if (i >= urls.length) return cb("network", 0, null);
+      fetch(urls[i], { method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+        .then(function (r) {
+          if (r.status >= 500) throw new Error("server");
+          return r.text().then(function (t) { var j = null; try { j = t ? JSON.parse(t) : {}; } catch (e) { } cb(null, r.status, j); });
+        })
         .catch(function () { tryUrl(i + 1); });
     })(0);
+  }
+  function polarError(j) {
+    var d = j && j.detail;
+    if (Array.isArray(d)) d = d.map(function (x) { return x && x.msg; }).filter(Boolean).join(", ");
+    return typeof d === "string" ? d : "";
   }
   function activatePro() {
     var key = $("proKey").value.trim();
     if (key.length < 8) { $("proMsg").textContent = "Paste the licence key from your purchase email."; return; }
+    if (!PRO.organizationId) { $("proMsg").textContent = "Pro sales are not switched on yet."; return; }
     $("proAct").disabled = true; $("proMsg").textContent = "Checking your key…";
-    lsCall("activate", { license_key: key, instance_name: "Miles & Money " + (navigator.platform || "phone") + " " + todayISO() }, function (err, j) {
+    polarCall("activate", { key: key, label: ("Miles & Money " + (navigator.platform || "phone") + " " + todayISO()).slice(0, 60) }, function (err, status, j) {
       $("proAct").disabled = false;
       if (err) { $("proMsg").textContent = "Could not reach the licence server. Check your internet connection and try again."; return; }
-      if (!j || !j.activated) { $("proMsg").textContent = (j && j.error) ? "That key did not work: " + j.error : "That key did not work. Check it and try again."; return; }
-      if (!licenceMatches(j, PRO)) {
-        $("proMsg").textContent = "That key is for a different product.";
-        if (j.instance) lsCall("deactivate", { license_key: key, instance_id: j.instance.id }, function () { });
+      if (status === 404) { $("proMsg").textContent = "That key was not found. Check it and try again."; return; }
+      if (status === 403) { $("proMsg").textContent = "This key is already used on the most devices allowed. Remove Pro from an old device first, or contact support."; return; }
+      if (status !== 200 || !j || !j.id) { $("proMsg").textContent = "That key did not work" + (polarError(j) ? ": " + polarError(j) : ". Check it and try again."); return; }
+      if (!licenceOk(j.license_key, PRO, new Date())) {
+        $("proMsg").textContent = "That key is not active for Miles & Money Pro (it may have ended or been refunded).";
+        polarCall("deactivate", { key: key, activation_id: j.id }, function () { });
         return;
       }
-      P.key = key; P.inst = j.instance ? j.instance.id : ""; P.ok = true; P.lapsed = false; P.checked = Date.now(); savePro();
+      P.key = key; P.inst = j.id; P.ok = true; P.lapsed = false; P.checked = Date.now(); savePro();
       $("proKey").value = ""; $("proMsg").textContent = ""; closePro(); renderAll(); renderPro();
       toast("Pro is on. Thank you for supporting Miles & Money!", 5000);
     });
   }
   function recheckPro() {
-    if (!P.key || !P.inst || (navigator.onLine === false)) return;
+    if (!P.key || !P.inst || !PRO.organizationId || navigator.onLine === false) return;
     if (Date.now() - num(P.checked) < PRO.recheckDays * 86400000) return;
-    lsCall("validate", { license_key: P.key, instance_id: P.inst }, function (err, j) {
-      if (err || !j) return; /* offline or server down: keep Pro, check again later */
-      if (j.valid && licenceMatches(j, PRO)) { P.ok = true; P.lapsed = false; P.checked = Date.now(); }
-      else if (j.valid === false || !licenceMatches(j, PRO)) { P.ok = false; P.lapsed = true; P.checked = Date.now(); }
-      savePro(); renderAll(); renderPro();
+    polarCall("validate", { key: P.key, activation_id: P.inst }, function (err, status, j) {
+      if (err) return; /* offline or server down: keep Pro, check again later */
+      if (status === 200 && licenceOk(j, PRO, new Date())) { P.ok = true; P.lapsed = false; }
+      else if (status === 200 || status === 404) { P.ok = false; P.lapsed = true; }
+      else return; /* anything unexpected: leave as it is */
+      P.checked = Date.now(); savePro(); renderAll(); renderPro();
     });
   }
   function removePro() {
     if (!window.confirm("Remove Pro from this device? You can activate the same key again later.")) return;
     var key = P.key, inst = P.inst;
-    if (key && inst) lsCall("deactivate", { license_key: key, instance_id: inst }, function () { });
+    if (key && inst) polarCall("deactivate", { key: key, activation_id: inst }, function () { });
     P.key = ""; P.inst = ""; P.ok = false; P.lapsed = false; savePro(); closePro(); renderAll(); renderPro();
   }
   function proStatusText() {

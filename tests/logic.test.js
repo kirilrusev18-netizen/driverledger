@@ -72,9 +72,14 @@ t("Pro trial and licence product check", () => {
   assert.strictEqual(L.trialDaysLeft("2026-11-25", 14, now), 4);
   assert.strictEqual(L.trialDaysLeft("2026-10-01", 14, now), 0);
   assert.strictEqual(L.trialDaysLeft("", 14, now), 0);
-  const cfg = { storeId: 11, productId: 22 };
-  assert.ok(L.licenceMatches({ meta: { store_id: 11, product_id: 22 } }, cfg));
-  assert.ok(!L.licenceMatches({ meta: { store_id: 11, product_id: 99 } }, cfg));
-  assert.ok(!L.licenceMatches({ activated: true }, cfg));
+  const cfg = { organizationId: "org1", benefitId: "ben1" };
+  const ok = { status: "granted", organization_id: "org1", benefit_id: "ben1", expires_at: null };
+  assert.ok(L.licenceOk(ok, cfg, now));
+  assert.ok(!L.licenceOk({ ...ok, status: "revoked" }, cfg, now));
+  assert.ok(!L.licenceOk({ ...ok, benefit_id: "other" }, cfg, now));
+  assert.ok(!L.licenceOk({ ...ok, organization_id: "org2" }, cfg, now));
+  assert.ok(!L.licenceOk({ ...ok, expires_at: "2026-12-01T00:00:00Z" }, cfg, now));
+  assert.ok(L.licenceOk({ ...ok, expires_at: "2027-12-01T00:00:00Z" }, cfg, now));
+  assert.ok(!L.licenceOk(null, cfg, now));
 });
 console.log(n + " tests passed");

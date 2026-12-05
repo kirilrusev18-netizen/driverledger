@@ -1,12 +1,13 @@
 /*
- * Miles & Money licence relay. Optional, free on Cloudflare Workers.
- * Use it only if the app cannot reach Lemon Squeezy directly from the browser.
- * It passes licence checks to Lemon Squeezy, refuses keys from other products,
- * and only answers your own website.
+ * Miles & Money licence relay for Polar. Optional, free on Cloudflare Workers.
+ * Use it only if the app cannot reach Polar directly from the browser.
+ * It passes licence checks to Polar's customer-portal licence API, always uses YOUR
+ * organisation ID, and only answers your own website.
  *
  * Setup: Cloudflare dashboard > Workers & Pages > Create > Worker > paste this file > Deploy.
- * Then Settings > Variables: add ALLOWED_ORIGIN (e.g. https://yourname.github.io),
- * STORE_ID and PRODUCT_ID. Put the worker's address in PRO.proxyUrl in index.html.
+ * Then Settings > Variables: add ALLOWED_ORIGIN (e.g. https://yourname.github.io) and ORG_ID
+ * (your Polar Organization ID). Add SANDBOX = "true" while testing.
+ * Put the worker's address in PRO.proxyUrl in index.html.
  */
 export default {
   async fetch(req, env) {
@@ -23,19 +24,19 @@ export default {
     if (req.method !== "POST" || !["activate", "validate", "deactivate"].includes(action)) {
       return new Response("Not found", { status: 404, headers: cors });
     }
-    const body = await req.text();
-    if (body.length > 2000) return new Response("Too large", { status: 413, headers: cors });
-    const r = await fetch("https://api.lemonsqueezy.com/v1/licenses/" + action, {
+    const text = await req.text();
+    if (text.length > 2000) return new Response("Too large", { status: 413, headers: cors });
+    let body;
+    try { body = JSON.parse(text); } catch { return new Response("Bad request", { status: 400, headers: cors }); }
+    const out = { key: String(body.key || ""), organization_id: env.ORG_ID };
+    if (body.activation_id) out.activation_id = String(body.activation_id);
+    if (body.label) out.label = String(body.label).slice(0, 60);
+    const base = env.SANDBOX === "true" ? "https://sandbox-api.polar.sh" : "https://api.polar.sh";
+    const r = await fetch(base + "/v1/customer-portal/license-keys/" + action, {
       method: "POST",
-      headers: { "Accept": "application/json", "Content-Type": "application/x-www-form-urlencoded" },
-      body,
+      headers: { "Accept": "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify(out),
     });
-    let j;
-    try { j = await r.json(); } catch { j = { error: "Licence server error" }; }
-    const wrongProduct = j && j.meta && (
-      (env.STORE_ID && String(j.meta.store_id) !== String(env.STORE_ID)) ||
-      (env.PRODUCT_ID && String(j.meta.product_id) !== String(env.PRODUCT_ID)));
-    if (wrongProduct) j = { activated: false, valid: false, error: "That key is for a different product." };
-    return new Response(JSON.stringify(j), { status: r.status, headers: { ...cors, "Content-Type": "application/json" } });
+    return new Response(await r.text(), { status: r.status, headers: { ...cors, "Content-Type": "application/json" } });
   },
 };
