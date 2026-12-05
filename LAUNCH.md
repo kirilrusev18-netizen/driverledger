@@ -13,7 +13,7 @@ Free app + paid **Pro** upgrade. No server is needed. Payments run through **Lem
 ## Step 1. Put the app online (free, 5 min)
 1. GitHub repo → **Settings → Pages** → Source: *Deploy from a branch* → choose your main branch, folder `/ (root)` → Save.
 2. The app's address is `https://<your-github-name>.github.io/driverledger/`.
-3. Open `privacy.html` and replace `REPLACE-WITH-YOUR-SUPPORT-EMAIL` with a support email.
+3. Optional: add a support email to the Contact section of `privacy.html`. Use a separate one, not your personal email.
 
 ## Step 2. Set up Lemon Squeezy (free, 20 min)
 1. Sign up at lemonsqueezy.com and create a store. Complete identity and payout setup (bank account).

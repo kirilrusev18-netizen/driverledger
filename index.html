@@ -1050,8 +1050,9 @@ if (typeof module !== "undefined" && module.exports) {
   function findDay(id) { for (var i = 0; i < S.days.length; i++) if (S.days[i].id === id) return S.days[i]; return null; }
   function editDay(id) { var d = findDay(id); if (!d) return; setEditing(d.id); fillForm(d); showTab("t-add"); }
   function copyLast() {
-    var list = sortedDays();
-    if (!list.length) { toast("No saved day to copy yet."); return; }
+    /* copy the newest entry that has miles or hours, so a small second-shift entry is skipped */
+    var list = sortedDays().filter(function (x) { return num(x.miles) > 0 || dayHours(x) > 0; });
+    if (!list.length) { toast("No saved day with miles or hours to copy yet."); return; }
     var d = list[0], hm = clone(d.hrs || {});
     fillForm({ date: $("fDate").value || todayISO(), veh: d.veh, miles: d.miles, del: 0, earn: {}, hrs: hm, hours: d.hours, fuel: 0, park: 0, other: 0, note: "" });
     toast("Copied miles and hours from " + ukDate(d.date) + ". Now add your earnings.");
