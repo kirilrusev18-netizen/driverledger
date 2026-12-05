@@ -1,6 +1,6 @@
 # Miles & Money — launch checklist
 
-Free app + paid **Pro** upgrade. No server is needed. Payments run through **Polar** (polar.sh).
+Free app + **Pro** upgrade for a **one-off £2.99** (no subscription). No server is needed. Payments run through **Polar** (polar.sh).
 Polar is the "merchant of record": it takes the payment, handles UK VAT and other sales taxes, emails receipts and licence keys, and pays you out.
 Polar's fee was about 4% + 40¢ per sale with no monthly fee when this was written. Check polar.sh/pricing.
 
@@ -23,9 +23,9 @@ Polar's fee was about 4% + 40¢ per sale with no monthly fee when this was writt
 1. Go to **polar.sh**, sign up and create an organisation called **Miles & Money**.
 2. **Finance / Payouts:** connect your bank account through Polar's payout setup (it uses Stripe). You'll be asked for photo ID.
 3. **Benefits → New benefit → License Keys.** Name it "Miles & Money Pro licence", set **activation limit 3**
-   (phone, tablet, new phone). Leave "expires" off: the key is revoked automatically if a subscription ends.
-4. **Products → New product:** "Miles & Money Pro", **recurring**, £2.99 a month. Add a yearly price of £24.99 if you want one.
-   If Polar doesn't offer pounds, use $3.99 / $29.99 and change `price` and `priceNote` in `index.html` to match.
+   (phone, tablet, new phone). Leave "expires" off, so the key works forever.
+4. **Products → New product:** "Miles & Money Pro", **one-time purchase**, £2.99.
+   If Polar doesn't offer pounds, use $3.99 and change `price` in `index.html` to match.
    Attach the licence key benefit to the product. Publish.
 5. **Checkout links → New link** for the product and copy it.
 6. Copy your **Organization ID** (Settings) and the licence benefit's **ID** (Benefits page).
@@ -64,4 +64,4 @@ Check the tax figures against GOV.UK and update `DEFAULT_RULES` in `index.html`.
 ## Good to know
 - The licence check runs on the phone, so a technical user could get round it. That's normal for low-priced apps. Keys are
   checked against your organisation and licence benefit, so keys from other products don't work.
-- If a subscription is cancelled or refunded, Pro switches off at the next check (every 3 days when online). The user's days are untouched.
+- If a purchase is refunded, Pro switches off at the next check (every 3 days when online). The user's days are untouched.
