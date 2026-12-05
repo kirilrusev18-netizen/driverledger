@@ -3,329 +3,533 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d1113">
+<meta name="theme-color" content="#0a0d0c">
 <meta name="color-scheme" content="dark">
+<meta name="description" content="Miles & Money: earnings, real costs, fuel and tax for UK delivery drivers. Every delivery app in one place.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="DriverLedger">
-<title>DriverLedger</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Miles & Money">
+<title>Miles & Money</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b7a4b'/%3E%3Crect x='14' y='34' width='9' height='16' rx='3' fill='white'/%3E%3Crect x='28' y='25' width='9' height='25' rx='3' fill='white'/%3E%3Crect x='42' y='14' width='9' height='36' rx='3' fill='white'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#0d1113;--card:#181d21;--ink:#f1f5f3;--muted:#98a6a0;--line:#2a3237;--brand:#2fd47a;--on-brand:#06210f;--bar:#0d1113;--field:#12171a;--fieldline:#38434a;--soft:#1c2a23;--warnbg:#2b2511;--warnline:#8a6d12;--lowtxt:#f5c24a;--shadow:none}
+:root{--bg:#0a0d0c;--card:#121715;--card2:#171d1a;--ink:#eef3f0;--muted:#93a29b;--line:#232b27;--brand:#2fd47a;--brand2:#22a862;--on-brand:#04210f;--field:#0f1412;--fieldline:#2f3a35;--warnbg:#2a2410;--warnline:#7d6414;--lowtxt:#f5c24a;--bad:#ef5a50}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.35;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
-.appbar{position:sticky;top:0;z-index:20;background:var(--bar);color:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top))}
-.appbar svg{width:30px;height:30px;flex:none}
-.appbar b{font-size:20px;letter-spacing:.01em}
-.appbar span{margin-left:auto;font-size:13px;opacity:.85}
-main{max-width:640px;margin:0 auto;padding:4px 14px 14px}
-h2{margin:22px 4px 6px;font-size:21px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
-.hero{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brand)}
-.hero .lbl{color:var(--muted)}
-.hero .big{font-size:50px;font-weight:800;line-height:1.1;margin:2px 0 4px;color:#fff}
-.hero .sub{font-size:16px;color:var(--muted)}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.4;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.appbar{position:sticky;top:0;z-index:20;background:rgba(10,13,12,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top))}
+.brand{font-size:24px;font-weight:900;letter-spacing:.01em;text-transform:uppercase;line-height:1}
+.brand em{font-style:normal;color:var(--brand)}
+.appbar .who{margin-left:auto;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+main{max-width:640px;margin:0 auto;padding:6px 16px 16px}
+h1{font-size:40px;font-weight:900;margin:18px 0 4px;line-height:1.05}
+h2{margin:24px 2px 8px;font-size:20px;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+.card h2,.card h3{margin:0 0 4px}
+h3{font-size:19px;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+.lead{color:var(--muted);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.hero{background:linear-gradient(135deg,#123a26 0%,#0f2219 60%,#0f1a15 100%);border-color:#1e4a33}
+.hero .big{font-size:56px;font-weight:900;line-height:1.05;margin:4px 0 6px;color:var(--brand);overflow-wrap:anywhere}
+.hero .big.neg{color:var(--bad)}
+.hero .sub{font-size:16px;color:#b9c9c0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .grid>div{min-width:0}
 .tile{margin:0;padding:14px}
-.lbl{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.val{font-size:24px;font-weight:800;overflow-wrap:anywhere}
-.big2{font-size:36px;font-weight:800;line-height:1.1}
-.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.lbl{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.val{font-size:26px;font-weight:900;overflow-wrap:anywhere}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
 .row span{overflow-wrap:anywhere}
 .muted{color:var(--muted);font-size:15px}
 .note{font-size:15px;color:var(--muted);overflow-wrap:anywhere}
+.small{font-size:13px}
 label{display:block;font-size:15px;font-weight:700;margin:12px 0 5px;color:var(--ink)}
-input,select{width:100%;min-width:0;max-width:100%;font-size:18px;padding:12px;border:2px solid var(--fieldline);border-radius:12px;background:var(--field);color:var(--ink)}
-input:focus,select:focus{outline:3px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
-input[type=date]{font-size:16px;padding:12px 6px;min-height:50px}
+label .muted{font-weight:400;font-size:13px}
+input,select{width:100%;min-width:0;max-width:100%;font-size:18px;padding:12px;border:1px solid var(--fieldline);border-radius:12px;background:var(--field);color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+input[type=date]{font-size:16px;padding:12px 8px;min-height:50px}
 input[type=file]{font-size:15px;padding:9px}
-button{font:inherit;font-size:18px;font-weight:700;min-height:48px;padding:12px 18px;border:0;border-radius:14px;background:var(--brand);color:var(--on-brand);margin:8px 8px 8px 0;cursor:pointer}
+button{font:inherit;font-size:17px;font-weight:800;min-height:48px;padding:12px 18px;border:0;border-radius:14px;background:var(--brand);color:var(--on-brand);margin:8px 8px 8px 0;cursor:pointer}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-button.alt{background:transparent;color:var(--brand);border:2px solid var(--brand)}
-button.red{background:#b3261e;color:#fff}
-button.light{background:var(--brand);color:var(--on-brand)}
-.day{border-bottom:1px solid var(--line);padding:10px 0}
-.day:last-child{border-bottom:0}
-.ok{color:var(--brand);font-weight:800}
+button:disabled{opacity:.5;cursor:default}
+button.alt{background:var(--card2);color:var(--ink);border:1px solid var(--fieldline)}
+button.red{background:transparent;color:var(--bad);border:1px solid #5b2724}
+button.sm{min-height:40px;padding:8px 14px;font-size:15px;margin:4px 6px 4px 0}
+button.link{background:none;border:0;color:var(--brand);padding:0;min-height:0;margin:0;font-size:15px;text-decoration:underline}
+.pos{color:var(--brand)}.negt{color:var(--bad)}
 .warn{background:var(--warnbg);border:1px solid var(--warnline)}
-.soft{background:var(--soft);border-color:transparent;box-shadow:none}
-.badge{display:inline-block;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:700;margin:8px 0 2px}
-.badge.ok{background:var(--soft);color:var(--brand)}
+.badge{display:inline-block;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:800;margin:10px 0 0}
+.badge.ok{background:#173a28;color:var(--brand)}
 .badge.low{background:var(--warnbg);color:var(--lowtxt)}
-.bar{height:12px;background:var(--brand);border-radius:7px}
-.bars{display:flex;gap:6px;height:150px;margin-top:8px}
+/* date navigator + chips */
+.dnav{display:flex;align-items:stretch;gap:10px;margin:8px 0 12px}
+.dnav button{margin:0;min-width:52px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:22px;padding:0}
+.dcard{flex:1;min-width:0;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 8px;cursor:pointer}
+.dcard b{display:block;font-size:17px}
+.dcard span{font-size:13px;color:var(--muted)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;margin:0;min-height:42px;padding:8px 13px;border-radius:999px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:15px}
+.chip.on{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.chip.pick{background:#173a28;color:var(--brand);border-color:var(--brand)}
+/* apps list */
+.app{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.app:last-child{border-bottom:0}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.app .nm{flex:1;min-width:0}
+.app .nm b{display:block}
+.app .rt{text-align:right}
+.app .rt b{display:block}
+/* bars */
+.bars{display:flex;gap:6px;height:170px;margin-top:12px}
 .bc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
-.bv{height:18px;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+.bv{height:18px;font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}
 .bw{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
-.bf{width:72%;min-height:4px;background:var(--brand);border-radius:8px 8px 4px 4px}
-.bf.empty{background:#2a3237}
-.bf.neg{background:#e5534b}
-.bl{height:20px;font-size:12px;color:var(--muted);padding-top:4px}
-.bc.today .bl{color:var(--ink);font-weight:800}
+.bf{width:74%;min-height:4px;background:var(--brand2);border-radius:7px 7px 3px 3px}
+.bf.empty{background:#26302b}
+.bf.neg{background:var(--bad)}
+.bc.cur .bf{background:var(--brand)}
+.bl{height:20px;font-size:11px;color:var(--muted);padding-top:4px;white-space:nowrap}
+.bc.cur .bl,.bc.cur .bv{color:var(--ink)}
+.bar{height:10px;background:var(--brand);border-radius:6px}
+/* entries */
+.ent{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ent:last-child{border-bottom:0}
+.ent .r{text-align:right;flex:none}
+.mhead{display:flex;justify-content:space-between;margin:20px 2px 0;font-weight:800}
 details{border-top:1px solid var(--line);padding:6px 0}
 details:first-of-type{border-top:0}
-summary{font-weight:700;padding:8px 0;cursor:pointer}
+summary{font-weight:800;padding:8px 0;cursor:pointer}
 details p,details li{color:var(--muted);font-size:16px}
 details ol,details ul{padding-left:22px;margin:4px 0 8px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;margin:0;min-height:64px;border-radius:0;background:transparent;color:var(--muted);font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 2px}
-nav button.on{color:var(--brand)}
-nav button{position:relative}
-nav button.on::before{content:"";position:absolute;top:0;left:50%;margin-left:-22px;width:44px;height:4px;border-radius:0 0 4px 4px;background:var(--brand)}
-nav .ic{width:26px;height:26px}
-.ic{width:22px;height:22px;flex:none}
+.foot{text-align:center;color:var(--muted);font-size:14px;margin:26px 8px 6px}
+/* nav */
+nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;gap:4px;background:rgba(10,13,12,.97);border-top:1px solid var(--line);padding:8px 10px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;margin:0;min-height:52px;border-radius:14px;background:transparent;color:var(--muted);font-size:15px;padding:6px 2px;border:1px solid transparent}
+nav button.on{color:var(--brand);background:#10251a;border-color:#1e4a33}
 .tab{display:none}.tab.on{display:block}
 a{color:var(--brand)}
-@media (max-width:360px){.hero .big{font-size:40px}.val{font-size:20px}}
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:18px}
+.modal[hidden]{display:none}
+.sheet{width:100%;max-width:460px;max-height:92vh;overflow:auto;background:#141a17;border:1px solid #2a3530;border-radius:22px;padding:22px}
+.sheet h2{margin:0 0 6px;font-size:28px}
+.steps{display:flex;gap:6px;margin:10px 0 16px}
+.steps i{display:block;width:34px;height:5px;border-radius:3px;background:#2a3530}
+.steps i.on{background:var(--brand)}
+.applist{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.applist .chip{min-height:44px}
+.plat{border:1px solid var(--line);border-radius:14px;padding:4px 12px 12px;margin:10px 0}
+.plat .ph{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:800}
+.locked{position:relative}
+.locked .blurme{filter:blur(6px);opacity:.55;pointer-events:none;user-select:none}
+.lockover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;gap:4px}
+.lockover b{font-size:18px}
+.lockbtn{background:none;border:0;color:var(--brand);font-weight:800;padding:0;margin:0;min-height:0;font-size:15px}
+.probadge{font-size:12px;font-weight:900;letter-spacing:.06em;padding:4px 9px;border-radius:999px;background:#173a28;color:var(--brand);border:1px solid #2a6b47;cursor:pointer;min-height:0;margin:0}
+.feat{list-style:none;padding:0;margin:14px 0}
+.feat li{padding:7px 0 7px 30px;position:relative;border-bottom:1px solid var(--line)}
+.feat li:before{content:"✓";position:absolute;left:4px;color:var(--brand);font-weight:900}
+.price{font-size:30px;font-weight:900;margin:6px 0 0}
+@media (max-width:360px){.hero .big{font-size:44px}.val{font-size:22px}h1{font-size:34px}.brand{font-size:20px}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#fff" fill-opacity=".16"/><rect x="14" y="34" width="9" height="16" rx="3" fill="#fff"/><rect x="28" y="25" width="9" height="25" rx="3" fill="#fff"/><rect x="42" y="14" width="9" height="36" rx="3" fill="#fff"/></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-tax" viewBox="0 0 24 24"><path d="M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="7" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-  <symbol id="i-more" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-</svg>
 
-<header class="appbar"><svg aria-hidden="true"><use href="#i-logo"/></svg><b>DriverLedger</b><span>Earnings and tax pot</span></header>
+<header class="appbar"><div class="brand">Miles &amp; <em>Money</em></div><span class="who" id="who"></span><button class="probadge" id="proBadge" data-pro="1"></button></header>
 
 <main>
 
-<section id="t-home" class="tab on">
+<!-- ================= OVERVIEW ================= -->
+<section id="t-over" class="tab on" aria-label="Overview">
+  <h1 id="hello">Welcome</h1>
+  <p class="lead">Every delivery app, one place: earnings, real costs, fuel and tax, worked out day by day.</p>
 
-  <div id="welcome" class="card soft" style="display:none">
-    <div class="lbl">Welcome</div>
-    <h2 style="margin:4px 0 6px">Your money, simple.</h2>
-    <ol style="padding-left:22px;margin:6px 0">
-      <li>Tap <b>Add day</b> and type today's miles, earnings and costs.</li>
-      <li>Come back here. The big number is what to put aside for tax.</li>
-      <li>Once a week, tap <b>More</b> then <b>Download backup</b>.</li>
-    </ol>
-    <button id="wBtn">Add my first day</button>
+  <div class="dnav">
+    <button id="dPrev" aria-label="Previous period">&#8249;</button>
+    <div class="dcard" id="dCard" role="button" tabindex="0" aria-label="Go back to today"><b id="dTitle"></b><span id="dSub"></span></div>
+    <button id="dNext" aria-label="Next period">&#8250;</button>
+  </div>
+  <div class="chips" id="pChips" role="tablist" aria-label="Period">
+    <button class="chip on" data-p="week">This week</button>
+    <button class="chip" data-p="last">Last week</button>
+    <button class="chip" data-p="month">Month</button>
+    <button class="chip" data-p="taxyear">Tax year</button>
   </div>
 
-  <div class="card hero" id="todayCard">
-    <div class="lbl">Put aside today</div>
-    <div class="big" id="tdPot">£0.00</div>
-    <div class="sub" id="tdSub">You have not added today yet.</div>
-    <div class="sub" id="tdYear" style="margin-top:8px"></div>
-    <button class="light" id="tdBtn">Add today's day</button>
+  <div class="card hero">
+    <div class="lbl">Take-home after costs</div>
+    <div class="big" id="oTake">£0.00</div>
+    <div class="sub" id="oTakeSub"></div>
+    <span id="oWage" class="badge" style="display:none"></span>
   </div>
 
-  <div id="nudge" class="card warn" style="display:none">
-    <b>Back up your days.</b> <span id="nudgeTxt"></span><br>
-    <button id="nudgeBtn">Download backup now</button>
-  </div>
-
-  <div class="card">
-    <div class="lbl">This week</div>
-    <div class="big2" id="wP">£0.00</div>
-    <div class="muted">profit after costs</div>
-    <span id="wWage" class="badge" style="display:none"></span>
-    <div class="row"><span>Earned</span><b id="wE">£0.00</b></div>
-    <div class="row"><span>Tax pot</span><b id="wT">£0.00</b></div>
-    <div class="row"><span>Miles</span><b id="wMi">0</b></div>
-    <div class="row"><span>Hours</span><b id="wHr">-</b></div>
-    <div class="row"><span>Pay per hour after costs</span><b id="wPph">-</b></div>
-    <div class="row"><span>Best day</span><b id="wBest">-</b></div>
-  </div>
-
-  <div class="card">
-    <div class="row" style="border:0;padding:0"><span class="lbl">Last 7 days (profit)</span><b id="weekTotal" class="muted"></b></div>
-    <div class="bars" id="weekBars"></div>
-  </div>
-
-  <div class="card">
-    <div class="lbl">This month</div>
-    <div class="row"><span>Earned</span><b id="mE">£0.00</b></div>
-    <div class="row"><span>Profit</span><b id="mP">£0.00</b></div>
-    <div class="row"><span>Tax pot</span><b id="mT">£0.00</b></div>
-  </div>
-
-  <div class="lbl" style="margin:18px 4px 0">All time</div>
-  <div class="muted" id="hSub" style="margin:0 4px 8px">Add a day to see your profit</div>
   <div class="grid">
-    <div class="card tile"><div class="lbl">Profit</div><div class="val" id="hProfit">£0.00</div></div>
-    <div class="card tile"><div class="lbl">Earned</div><div class="val" id="hEarned">£0.00</div></div>
-    <div class="card tile"><div class="lbl">Costs</div><div class="val" id="hCosts">£0.00</div></div>
-    <div class="card tile"><div class="lbl">Tax pot</div><div class="val" id="hTax">£0.00</div></div>
-    <div class="card tile"><div class="lbl">Miles</div><div class="val" id="hMiles">0</div></div>
-    <div class="card tile"><div class="lbl">Hours</div><div class="val" id="hHours">0</div></div>
-    <div class="card tile"><div class="lbl">Profit per mile</div><div class="val" id="hPpm">-</div></div>
-    <div class="card tile"><div class="lbl">Profit per hour</div><div class="val" id="hPph">-</div></div>
+    <div class="card tile"><div class="lbl">Real £ per hour</div><div class="val" id="oPph">£0.00</div></div>
+    <div class="card tile"><div class="lbl">Earnings</div><div class="val" id="oEarn">£0.00</div></div>
+    <div class="card tile"><div class="lbl">Hours worked</div><div class="val" id="oHours">0h</div></div>
+    <div class="card tile"><div class="lbl">Costs (incl. fuel)</div><div class="val" id="oCosts">£0.00</div></div>
+    <div class="card tile"><div class="lbl">Miles</div><div class="val" id="oMiles">0</div></div>
+    <div class="card tile"><div class="lbl">Deliveries</div><div class="val" id="oDel">0</div></div>
+    <div class="card tile"><div class="lbl">Tax pot (guide)</div><div class="val" id="oPot">£0.00</div></div>
+    <div class="card tile"><div class="lbl">Days logged</div><div class="val" id="oDays">0</div></div>
+  </div>
+  <div class="note" id="oPotNote" style="margin:10px 2px 0"></div>
+
+  <div class="card">
+    <h3 id="oAppsTitle">Week by app</h3>
+    <div class="note">Which app really pays best, per hour worked.</div>
+    <div id="oApps"></div>
   </div>
 
-  <div class="card"><div class="lbl">Where the money came from</div><div id="split" class="note">Add a day with earnings and the split shows here.</div></div>
+  <div class="card" id="c8">
+    <h3>Last 8 weeks</h3>
+    <div class="note" id="o8Note">Weekly take-home after costs.</div>
+    <div class="bars" id="o8"></div>
+    <div class="lockover" id="c8lock" hidden><b>See your last 8 weeks</b><span class="muted">Spot your best weeks and keep earnings steady.</span><button data-pro="1">Unlock with Pro</button></div>
+  </div>
 
-  <div class="card"><div class="lbl">Tax pot setting</div>
-    <label for="taxPct">Set aside this % of profit</label>
-    <input id="taxPct" type="number" inputmode="decimal" value="20">
-    <div class="note">20% is a rough guess, not an HMRC rule. The Tax tab gives a closer estimate.</div></div>
+  <div class="card">
+    <h3>Recent entries</h3>
+    <div id="oRecent"></div>
+  </div>
+
+  <div id="trialNudge" class="card warn" style="display:none"></div>
+  <div id="nudge" class="card warn" style="display:none">
+    <b>Back up your data.</b> <span id="nudgeTxt"></span><br>
+    <button class="sm" id="nudgeBtn">Download backup now</button>
+  </div>
 </section>
 
-<section id="t-add" class="tab">
-  <h2 id="addTitle">Add a day</h2>
+<!-- ================= ADD ================= -->
+<section id="t-add" class="tab" aria-label="Add a day">
+  <h1 id="addTitle">Add a day</h1>
+  <p class="lead" id="addLead">Type what each app paid you and what it cost you to work.</p>
   <div class="card">
     <div class="grid">
       <div><label for="fDate">Date</label><input id="fDate" type="date"></div>
-      <div><label for="fVeh">Vehicle</label><select id="fVeh"><option value="car">Car</option><option value="van">Van</option><option value="motorcycle">Motorbike</option><option value="bicycle">Bicycle</option></select></div>
-      <div><label for="fMiles">Miles driven</label><input id="fMiles" type="number" inputmode="decimal" placeholder="0"></div>
-      <div><label for="fHours">Hours worked</label><input id="fHours" type="number" inputmode="decimal" placeholder="0"></div>
-      <div><label for="fDel">Deliveries</label><input id="fDel" type="number" inputmode="numeric" placeholder="0"></div>
+      <div><label for="fVeh">Vehicle</label><select id="fVeh"><option value="car">Car</option><option value="van">Van</option><option value="motorcycle">Motorbike / scooter</option><option value="ebike">E-bike</option><option value="bicycle">Bicycle</option></select></div>
+      <div><label for="fMiles">Miles driven</label><input id="fMiles" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+      <div><label for="fDel">Deliveries</label><input id="fDel" type="number" inputmode="numeric" min="0" step="1" placeholder="0"></div>
     </div>
-    <div class="lbl" style="margin-top:18px">Earnings by platform (£)</div>
-    <div class="grid" id="platGrid"></div>
-    <div class="lbl" style="margin-top:18px">Costs (£)</div>
-    <div class="grid">
-      <div><label for="fFuel">Fuel / charging</label><input id="fFuel" type="number" inputmode="decimal" placeholder="0.00"></div>
-      <div><label for="fPark">Parking / tolls</label><input id="fPark" type="number" inputmode="decimal" placeholder="0.00"></div>
-      <div><label for="fOther">Other costs</label><input id="fOther" type="number" inputmode="decimal" placeholder="0.00"></div>
-    </div>
-    <div class="card soft" style="margin-top:16px">
-      <div class="row"><span>Earned</span><b id="lvE">£0.00</b></div>
-      <div class="row"><span>Costs</span><b id="lvC">£0.00</b></div>
-      <div class="row"><span>Profit</span><b id="lvP">£0.00</b></div>
-      <div class="row"><span>Tax pot</span><b id="lvT">£0.00</b></div>
-    </div>
-    <button id="btnSave">Add this day</button>
-    <button class="alt" id="btnCopy">Copy last day</button>
-    <button class="alt" id="btnCancel" style="display:none">Cancel edit</button>
+    <div class="note" id="dupWarn" style="display:none;margin-top:10px"></div>
   </div>
-  <h2>Your days</h2>
-  <div class="card" id="dayList"><div class="note">Nothing here yet. Add your first day above.</div></div>
-  <div id="undoBox"></div>
+
+  <h2>Earnings by app</h2>
+  <div class="note" style="margin:0 2px">Include tips and bonuses. Hours help you see which app pays best.</div>
+  <div id="platForm"></div>
+  <button class="alt sm" id="btnMoreApps">Show all apps</button>
+
+  <h2>Costs</h2>
+  <div class="card">
+    <div class="grid">
+      <div><label for="fFuel">Fuel / charging (£)</label><input id="fFuel" type="number" inputmode="decimal" min="0" step="any" placeholder="0.00"></div>
+      <div><label for="fPark">Parking / tolls / CAZ (£)</label><input id="fPark" type="number" inputmode="decimal" min="0" step="any" placeholder="0.00"></div>
+      <div><label for="fOther">Other costs (£) <span class="muted">phone, bags, kit</span></label><input id="fOther" type="number" inputmode="decimal" min="0" step="any" placeholder="0.00"></div>
+      <div><label for="fNote">Note <span class="muted">optional</span></label><input id="fNote" type="text" maxlength="120" placeholder="e.g. Rain bonus"></div>
+    </div>
+  </div>
+
+  <div class="card hero">
+    <div class="lbl">Take-home for this day</div>
+    <div class="big" id="lvTake">£0.00</div>
+    <div class="sub" id="lvSub"></div>
+  </div>
+  <button id="btnSave">Save day</button>
+  <button class="alt" id="btnCopy">Copy last day</button>
+  <button class="alt" id="btnCancel" style="display:none">Cancel edit</button>
 </section>
 
-<section id="t-tax" class="tab">
-  <h2>Tax helper</h2>
-  <div class="card warn note">Estimate only, not tax advice. Check GOV.UK or ask an accountant. Figures are for England, Wales and Northern Ireland.</div>
-  <div class="card">
+<!-- ================= DAYS ================= -->
+<section id="t-days" class="tab" aria-label="Days">
+  <h1>Days</h1>
+  <p class="lead">Every day you have logged. Tap a day to change it.</p>
+  <div id="undoBox"></div>
+  <div id="dayList"></div>
+  <button class="alt" id="btnCsv2">Download days (CSV)</button>
+</section>
+
+<!-- ================= TAX ================= -->
+<section id="t-tax" class="tab" aria-label="Tax">
+  <h1>Tax</h1>
+  <p class="lead">A guide to your Self Assessment bill, so it is never a shock.</p>
+  <div class="card warn note">Estimate only, not tax advice. Uses 2026/27 rates for England, Wales and Northern Ireland. Check GOV.UK or ask an accountant.</div>
+
+  <div class="card" id="deadlineCard"></div>
+
+  <div class="card" id="taxLock" hidden>
+    <h3>Know your tax bill before January</h3>
+    <ul class="feat"><li>Tax and National Insurance estimate from your days</li><li>Mileage rate vs real costs: which saves more</li><li>£1,000 trading allowance checked for you</li><li>Quarterly figures for Making Tax Digital</li></ul>
+    <button data-pro="1">Unlock with Pro</button>
+  </div>
+  <div class="card" id="taxEst">
+    <h3>Estimate my tax</h3>
+    <label for="xYear">Tax year</label>
+    <select id="xYear"></select>
     <label for="xMethod">How do you claim vehicle costs?</label>
-    <select id="xMethod"><option value="simple">Simple mileage rate</option><option value="actual">Actual running costs</option></select>
+    <select id="xMethod"><option value="simple">HMRC mileage rate (simplest)</option><option value="actual">Actual running costs</option></select>
     <div class="note" id="methodNote"></div>
     <label for="xVeh">Vehicle for mileage rate</label>
-    <select id="xVeh"><option value="car">Car or van</option><option value="motorcycle">Motorbike</option><option value="bicycle">Bicycle</option></select>
-    <label for="xEarn">Year's earnings (£)</label><input id="xEarn" type="number" inputmode="decimal">
-    <label for="xOther">Other business costs, NOT fuel or vehicle (£)</label><input id="xOther" type="number" inputmode="decimal" value="0">
-    <label id="xActLbl" for="xAct">Vehicle running costs for the year (£)</label><input id="xAct" type="number" inputmode="decimal" value="0">
-    <label for="xMiles">Business miles in the year</label><input id="xMiles" type="number" inputmode="decimal">
-    <button class="alt" id="btnUse">Use totals from my days</button>
+    <select id="xVeh"><option value="car">Car or van</option><option value="motorcycle">Motorbike / scooter</option><option value="bicycle">Bicycle / e-bike</option></select>
+    <label for="xEarn">Earnings for the year (£)</label><input id="xEarn" type="number" inputmode="decimal" min="0" step="any">
+    <label for="xOther">Other business costs, NOT fuel or vehicle (£)</label><input id="xOther" type="number" inputmode="decimal" min="0" step="any" value="0">
+    <label id="xActLbl" for="xAct">Vehicle running costs for the year (£)</label><input id="xAct" type="number" inputmode="decimal" min="0" step="any" value="0">
+    <label for="xMiles">Business miles in the year</label><input id="xMiles" type="number" inputmode="decimal" min="0" step="any">
+    <button class="alt" id="btnUse">Fill in from my days</button>
     <button id="btnEst">Estimate my tax</button>
     <div id="xOut"></div>
   </div>
-  <h2>Tax rules (edit if they change)</h2>
+
+  <div class="card" id="taxMtd">
+    <h3>Quarterly figures</h3>
+    <div class="note">For Making Tax Digital. From April 2026 it applies if your self-employed and property income was over £50,000, from April 2027 over £30,000 and from April 2028 over £20,000. Miles &amp; Money is not HMRC-recognised software, but these totals are ready to copy into one that is.</div>
+    <div id="mtd"></div>
+  </div>
+
+  <h2>Tax rules</h2>
   <div class="card">
-    <div class="note">Tax year 2026/27. Check each figure on GOV.UK.</div>
+    <div class="note">Tax year 2026/27. Edit a figure if the rules change.</div>
     <div class="grid" id="rulesGrid"></div>
-    <button class="alt" id="btnRulesReset">Reset to standard figures</button>
-    <div class="note"><a href="https://www.gov.uk/simpler-income-tax-simplified-expenses/vehicles" target="_blank" rel="noopener">GOV.UK simplified expenses</a> · <a href="https://www.gov.uk/income-tax-rates" target="_blank" rel="noopener">GOV.UK income tax rates</a> · <a href="https://www.gov.uk/self-employed-national-insurance-rates" target="_blank" rel="noopener">GOV.UK national insurance</a> · <a href="https://www.gov.uk/national-minimum-wage-rates" target="_blank" rel="noopener">GOV.UK minimum wage</a></div>
+    <button class="alt" id="btnRulesReset">Reset to 2026/27 figures</button>
+    <div class="note"><a href="https://www.gov.uk/simpler-income-tax-simplified-expenses/vehicles-" target="_blank" rel="noopener">Simplified expenses</a> · <a href="https://www.gov.uk/income-tax-rates" target="_blank" rel="noopener">Income tax rates</a> · <a href="https://www.gov.uk/self-employed-national-insurance-rates" target="_blank" rel="noopener">Self-employed NI</a> · <a href="https://www.gov.uk/national-minimum-wage-rates" target="_blank" rel="noopener">Minimum wage</a></div>
   </div>
 </section>
 
-<section id="t-more" class="tab">
+<!-- ================= MORE ================= -->
+<section id="t-more" class="tab" aria-label="More">
+  <h1>More</h1>
+
+  <h2>Miles &amp; Money Pro</h2>
+  <div class="card" id="proCard"></div>
+
+  <h2>Your settings</h2>
+  <div class="card">
+    <label for="sName">Your name <span class="muted">(shown only on this device)</span></label><input id="sName" type="text" maxlength="40" autocomplete="given-name">
+    <label>Apps you work for</label>
+    <div class="applist" id="sApps"></div>
+    <label for="sVeh">Main vehicle</label>
+    <select id="sVeh"><option value="car">Car</option><option value="van">Van</option><option value="motorcycle">Motorbike / scooter</option><option value="ebike">E-bike</option><option value="bicycle">Bicycle</option></select>
+    <label for="taxPct">Tax pot: put aside this % of take-home</label>
+    <input id="taxPct" type="number" inputmode="decimal" min="0" max="100" step="any">
+    <div class="note">A guide, not an HMRC rule. 15–20% suits most part-time drivers. The Tax tab gives a closer figure.</div>
+  </div>
+
   <h2>Fuel diary</h2>
   <div class="card">
     <div class="grid">
       <div><label for="gDate">Date</label><input id="gDate" type="date"></div>
-      <div><label for="gStn">Station (optional)</label><input id="gStn" type="text" placeholder="e.g. Tesco, Lincoln"></div>
-      <div><label for="gLit">Litres</label><input id="gLit" type="number" inputmode="decimal" placeholder="0.00"></div>
-      <div><label for="gPpl">Price per litre (pence)</label><input id="gPpl" type="number" inputmode="decimal" placeholder="142.9"></div>
+      <div><label for="gStn">Station <span class="muted">optional</span></label><input id="gStn" type="text" maxlength="60" placeholder="e.g. Tesco, Lincoln"></div>
+      <div><label for="gLit">Litres</label><input id="gLit" type="number" inputmode="decimal" min="0" step="any" placeholder="0.00"></div>
+      <div><label for="gPpl">Pence per litre</label><input id="gPpl" type="number" inputmode="decimal" min="0" step="any" placeholder="139.9"></div>
     </div>
-    <div class="card soft" style="margin-top:14px">This fill-up costs <b id="gCost">£0.00</b></div>
+    <div class="row" style="margin-top:10px"><span>This fill-up costs</span><b id="gCost">£0.00</b></div>
     <button id="btnFill">Add fill-up</button>
+    <div id="fuelMsg"></div>
     <div id="fuelInfo" class="note"></div>
     <div id="fuelList"></div>
   </div>
 
-  <h2>Receipt photos</h2>
-  <div class="card">
+  <h2>Receipts</h2>
+  <div class="card" id="recLock" hidden><b>Snap receipts with Pro</b><div class="note">Keep a photo of every parking ticket, phone holder and car wash, ready for HMRC.</div><button data-pro="1">Unlock with Pro</button></div>
+  <div class="card" id="recCard">
     <div class="grid">
       <div><label for="rDate">Date</label><input id="rDate" type="date"></div>
-      <div><label for="rLbl">Label</label><input id="rLbl" type="text" placeholder="e.g. Parking"></div>
-      <div><label for="rAmt">Amount (£)</label><input id="rAmt" type="number" inputmode="decimal" placeholder="0.00"></div>
+      <div><label for="rLbl">What for</label><input id="rLbl" type="text" maxlength="80" placeholder="e.g. Phone holder"></div>
+      <div><label for="rAmt">Amount (£)</label><input id="rAmt" type="number" inputmode="decimal" min="0" step="any" placeholder="0.00"></div>
       <div><label for="rFile">Photo</label><input id="rFile" type="file" accept="image/*" capture="environment"></div>
     </div>
     <button id="btnRec">Save receipt</button>
-    <div class="note">Photos are shrunk and kept on this device only. Nothing is uploaded.</div>
+    <div class="note">Photos are shrunk and kept on this device only. HMRC asks you to keep records for at least 5 years after the 31 January deadline.</div>
     <div id="recList"></div>
   </div>
 
-  <h2>Rest, food and parking</h2>
+  <h2>Find nearby</h2>
   <div class="card">
-    <div class="note">Opens Google Maps with live open and closed times. Your location is only used when you tap a button and allow it.</div>
-    <div class="grid" id="placeGrid"></div>
+    <div class="note">Opens Google Maps near you. Your location is only used when you tap.</div>
+    <div id="placeGrid"></div>
   </div>
 
   <h2>Backup</h2>
   <div class="card">
-    <button id="btnExpCsv">Download days (CSV)</button>
-    <button class="alt" id="btnExpJson">Download backup</button>
+    <div id="bkMsg" class="note"></div>
+    <button id="btnExpJson">Download backup</button>
+    <button class="alt" id="btnExpCsv">Download days (CSV)</button>
     <label for="bkFile">Restore from a backup file</label><input id="bkFile" type="file" accept=".json,application/json">
     <button class="red" id="btnWipe">Delete everything</button>
-    <div id="bkMsg" class="note"></div>
   </div>
 
   <h2>Help</h2>
   <div class="card">
-    <details open><summary>How to use DriverLedger</summary>
+    <details open><summary>How to use Miles &amp; Money</summary>
       <ol>
-        <li>Every evening tap <b>Add day</b>. Type miles, hours and what each app paid you. Add fuel and other costs. Tap <b>Add this day</b>.</li>
-        <li>On <b>Home</b>, the green card says <b>Put aside today</b>. Move that money into a separate savings pot for tax.</li>
-        <li>On <b>Tax</b>, tap <b>Use totals from my days</b>, then <b>Estimate my tax</b> for a yearly guess.</li>
-        <li>Once a week, tap <b>Download backup</b> above and keep the file safe.</li>
+        <li>After each shift tap <b>Add</b>. Type your miles, what each app paid you and how long you worked on it, and your costs.</li>
+        <li><b>Overview</b> shows your real take-home and real pay per hour after costs, and which app pays best.</li>
+        <li>Move the <b>Tax pot</b> amount into a savings account each week, so the January bill is covered.</li>
+        <li>Before you file, open <b>Tax</b> and tap <b>Fill in from my days</b>.</li>
+        <li>Once a week, download a backup and keep it safe (email it to yourself or save it to cloud storage).</li>
       </ol>
     </details>
-    <details><summary>Put it on your phone</summary>
+    <details><summary>Install it on your phone</summary>
       <ul>
-        <li><b>iPhone:</b> open the web address in Safari, tap Share, then <b>Add to Home Screen</b>.</li>
-        <li><b>Android:</b> open it in Chrome, tap the three dots, then <b>Install app</b> or <b>Add to Home screen</b>.</li>
+        <li><b>iPhone:</b> open it in Safari, tap Share, then <b>Add to Home Screen</b>.</li>
+        <li><b>Android:</b> open it in Chrome, tap the three dots, then <b>Install app</b>.</li>
       </ul>
+      <p>It then works offline like a normal app.</p>
     </details>
     <details><summary>Mileage rate or real costs?</summary>
-      <p>The HMRC flat rate (55p a mile for the first 10,000 miles, then 25p for a car or van, 24p for a motorbike) already covers fuel, insurance, repairs and servicing. If you use it, do not claim those costs again. Parking and tolls can be claimed on top. Or you can claim your real running costs instead. You usually cannot switch later for the same vehicle.</p>
+      <p>From 6 April 2026 the HMRC rate for cars and vans is 55p a mile for the first 10,000 business miles, then 25p. Motorbikes are 24p. That rate already covers fuel, insurance, repairs and servicing, so you do not claim those again. Parking and tolls can be claimed on top. Or you claim your real running costs instead. You usually cannot switch later for the same vehicle. The Tax tab shows you which gives the bigger claim.</p>
     </details>
-    <details><summary>Where is my data?</summary>
-      <p>Only on this device, in this browser. Nothing is sent anywhere. If you change phone or clear the browser, you lose it, so download a backup every week and restore it on the new device.</p>
+    <details><summary>What is the £1,000 trading allowance?</summary>
+      <p>If your costs are small, you can take £1,000 off your earnings instead of claiming costs. The Tax tab picks whichever is better for you. If you earn £1,000 or less in a tax year from self-employment, you normally do not need to tell HMRC.</p>
+    </details>
+    <details><summary>Where is my data? (privacy)</summary>
+      <p>Only on this device, in this browser. No account, no tracking, no adverts, and your days are never sent to us or anyone else. If you buy Pro, only your licence key is checked with our payment provider, Polar. If you change phone or clear your browser data you lose it, so download a backup every week and restore it on the new device.</p>
     </details>
   </div>
-  <div class="note" style="margin:14px 4px">DriverLedger gives estimates only. Check GOV.UK or an accountant before relying on them.</div>
+  <div class="foot">Miles &amp; Money gives estimates only. Check GOV.UK or an accountant before relying on them.<br><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <button class="link" id="btnSetupAgain">Run quick setup again</button></div>
 </section>
 
 </main>
 
-<nav>
-  <button class="on" data-tab="t-home"><svg class="ic"><use href="#i-home"/></svg>Home</button>
-  <button data-tab="t-add"><svg class="ic"><use href="#i-plus"/></svg>Add day</button>
-  <button data-tab="t-tax"><svg class="ic"><use href="#i-tax"/></svg>Tax</button>
-  <button data-tab="t-more"><svg class="ic"><use href="#i-more"/></svg>More</button>
+<nav aria-label="Main">
+  <button class="on" data-tab="t-over">Overview</button>
+  <button data-tab="t-add">Add</button>
+  <button data-tab="t-days">Days</button>
+  <button data-tab="t-tax">Tax</button>
+  <button data-tab="t-more">More</button>
 </nav>
-<noscript><div style="padding:20px">DriverLedger needs JavaScript. Please turn it on in your browser.</div></noscript>
+
+<div class="modal" id="setup" hidden role="dialog" aria-modal="true" aria-labelledby="suTitle">
+  <div class="sheet">
+    <h2 id="suTitle">Quick setup</h2>
+    <div class="muted" id="suStep">Step 1 of 3</div>
+    <div class="steps"><i class="on"></i><i></i><i></i></div>
+    <div id="su1">
+      <label for="suName">Your name <span class="muted">(shown only on this device)</span></label>
+      <input id="suName" type="text" maxlength="40" placeholder="e.g. Alex" autocomplete="given-name">
+    </div>
+    <div id="su2" hidden>
+      <label>Which apps do you work for?</label>
+      <div class="note">Tap all that apply. You can change this later in More.</div>
+      <div class="applist" id="suApps"></div>
+    </div>
+    <div id="su3" hidden>
+      <label for="suVeh">What do you deliver with?</label>
+      <select id="suVeh"><option value="car">Car</option><option value="van">Van</option><option value="motorcycle">Motorbike / scooter</option><option value="ebike">E-bike</option><option value="bicycle">Bicycle</option></select>
+      <label for="suPct">Tax pot: % of take-home to put aside</label>
+      <input id="suPct" type="number" inputmode="decimal" min="0" max="100" step="any" value="20">
+      <div class="note">20% is a safe guide for most drivers. You can change it later.</div>
+    </div>
+    <button id="suNext">Next</button>
+    <button class="alt" id="suSkip">Skip setup</button>
+  </div>
+</div>
+
+<div class="modal" id="pro" hidden role="dialog" aria-modal="true" aria-labelledby="proTitle">
+  <div class="sheet">
+    <h2 id="proTitle">Miles &amp; Money <span style="color:var(--brand)">Pro</span></h2>
+    <div class="muted" id="proStatus"></div>
+    <ul class="feat">
+      <li><b>Which app pays best</b>: real £ per hour for every app</li>
+      <li><b>Month and tax year</b> totals, plus your last 8 weeks</li>
+      <li><b>Tax estimate</b>: income tax and NI worked out from your days</li>
+      <li><b>Making Tax Digital</b> quarterly figures</li>
+      <li><b>Receipt photos</b> kept with your records</li>
+    </ul>
+    <div id="proBuyBox">
+      <div class="price" id="proPrice"></div>
+      <div class="note" id="proPriceNote"></div>
+      <button id="proBuy">Buy Pro for £2.99</button>
+    </div>
+    <label for="proKey">Already bought? Enter your licence key</label>
+    <input id="proKey" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="From your purchase email">
+    <button class="alt" id="proAct">Activate</button>
+    <div class="note" id="proMsg" role="status"></div>
+    <button class="alt" id="proClose">Not now</button>
+    <div class="note small" style="margin-top:10px">Free forever: logging days, this week and last week, fuel diary, backups and CSV downloads. Your data is never locked away.</div>
+    <div style="margin-top:10px"><button class="link" id="proRemove" hidden>Remove Pro from this device</button></div>
+  </div>
+</div>
+
+<noscript><div style="padding:20px">Miles &amp; Money needs JavaScript. Please turn it on in your browser.</div></noscript>
+
 <script>
-/* ===== Driver Earnings Tracker - core logic ===== */
+/* ===== Miles & Money: core logic (pure functions, tested in node) ===== */
 var DEFAULT_RULES = {
   pa: 12570, basicTop: 50270, higherTop: 125140, taperStart: 100000,
   rBasic: 20, rHigher: 40, rAdd: 45,
   ni4Lower: 12570, ni4Upper: 50270, ni4Main: 6, ni4Extra: 2,
   carFirst: 55, carRest: 25, bike: 24, firstMiles: 10000,
-  minWage: 12.71
+  tradingAllowance: 1000, minWage: 12.71
 };
-var PLATFORMS = ["Uber Eats", "Deliveroo", "Just Eat", "DPD / courier", "Amazon Flex", "Stuart", "Evri", "Other work"];
+/* ===== Pro settings: fill these in from your Polar dashboard (see LAUNCH.md) ===== */
+var PRO = {
+  checkoutUrl: "",          /* Polar checkout link for the Pro product */
+  organizationId: "",       /* Polar > Settings: your Organization ID */
+  benefitId: "",            /* Polar > Benefits > your licence key benefit: its ID (optional, recommended) */
+  sandbox: false,           /* true while testing with Polar's sandbox (test payments) */
+  proxyUrl: "",             /* optional: your Cloudflare Worker address, see worker/licence-proxy.js */
+  price: "£2.99",
+  priceNote: "One payment. Yours forever. No subscription.",
+  trialDays: 14,
+  recheckDays: 3
+};
+var PLATFORMS = ["Uber Eats", "Deliveroo", "Just Eat", "Amazon Flex", "Evri", "DPD / courier", "Stuart", "Gophr", "Other"];
+var PLAT_COLOUR = { "Uber Eats": "#2fd47a", "Deliveroo": "#00ccbc", "Just Eat": "#ff8000", "Amazon Flex": "#ffb020", "Evri": "#4c8dff", "DPD / courier": "#e5534b", "Stuart": "#a07bff", "Gophr": "#ff6fb1", "Other": "#8a948f" };
+var OLD_PLAT = { "Other work": "Other" };
+var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+var WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 function num(v) { var n = parseFloat(v); return (isFinite(n) && n > 0) ? n : 0; }
 function r2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
 function money(n) {
-  var s = n < 0 ? "-" : "";
-  return s + "£" + Math.abs(r2(n)).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  n = r2(n); var s = n < 0 ? "-" : "";
+  return s + "£" + Math.abs(n).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
-function ukDate(iso) { var p = String(iso).split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : String(iso); }
+function money0(n) { n = Math.round(n); return (n < 0 ? "-" : "") + "£" + Math.abs(n).toLocaleString("en-GB"); }
+function hrs(h) { h = Math.round(num(h) * 10) / 10; return (h % 1 === 0 ? h.toFixed(0) : h.toFixed(1)) + "h"; }
 
+/* ----- dates: all local calendar dates, never millisecond maths, so clock changes cannot shift a day ----- */
+function pad(n) { return (n < 10 ? "0" : "") + n; }
+function isoOf(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+function parseISO(s) { var p = String(s).split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+function isDate(s) { return typeof s === "string" && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(s) && isoOf(parseISO(s)) === s; }
+function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+function addMonths(d, n) { var t = new Date(d.getFullYear(), d.getMonth() + n, 1), last = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate(); return new Date(t.getFullYear(), t.getMonth(), Math.min(d.getDate(), last)); }
+function weekStart(dt) { var d = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()); return addDays(d, -((d.getDay() + 6) % 7)); }
+function ukDate(iso) { var p = String(iso).split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : String(iso); }
+function shortDate(d, withYear) { return d.getDate() + " " + MONTHS[d.getMonth()].slice(0, 3) + (withYear ? " " + d.getFullYear() : ""); }
+function longDate(d) { return WEEKDAYS[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear(); }
+function daysSince(iso, now) { var a = parseISO(iso), b = new Date(now.getFullYear(), now.getMonth(), now.getDate()); return Math.round((b - a) / 86400000); }
+function taxYearRange(now) {
+  var start = new Date(now.getFullYear(), 3, 6);
+  if (now < start) start = new Date(now.getFullYear() - 1, 3, 6);
+  return { start: start, end: new Date(start.getFullYear() + 1, 3, 6) };
+}
+function taxYearLabel(start) { return start.getFullYear() + "/" + String(start.getFullYear() + 1).slice(-2); }
+/* period ranges are [start, end) */
+function periodRange(kind, sel) {
+  var ws = weekStart(sel);
+  if (kind === "last") return { start: addDays(ws, -7), end: ws };
+  if (kind === "month") return { start: new Date(sel.getFullYear(), sel.getMonth(), 1), end: new Date(sel.getFullYear(), sel.getMonth() + 1, 1) };
+  if (kind === "taxyear") return taxYearRange(sel);
+  return { start: ws, end: addDays(ws, 7) };
+}
+function inRange(iso, r) { var t = parseISO(iso); return t >= r.start && t < r.end; }
+function inTaxYear(iso, now) { return inRange(iso, taxYearRange(now)); }
+/* standard Making Tax Digital quarters: 6 Apr-5 Jul, 6 Jul-5 Oct, 6 Oct-5 Jan, 6 Jan-5 Apr; updates due on the 7th of the following month */
+function mtdQuarters(tyStart) {
+  var y = tyStart.getFullYear(), q = [];
+  var starts = [new Date(y, 3, 6), new Date(y, 6, 6), new Date(y, 9, 6), new Date(y + 1, 0, 6), new Date(y + 1, 3, 6)];
+  for (var i = 0; i < 4; i++) q.push({ start: starts[i], end: starts[i + 1], due: new Date(starts[i + 1].getFullYear(), starts[i + 1].getMonth() + 1, 7) });
+  return q;
+}
+
+/* ----- tax ----- */
 function mileageClaim(vehicle, miles, R) {
   miles = num(miles);
-  if (vehicle === "bicycle") return 0;
+  if (vehicle === "bicycle" || vehicle === "ebike") return 0;
   if (vehicle === "motorcycle") return r2(miles * R.bike / 100);
   var first = Math.min(miles, R.firstMiles), rest = Math.max(miles - R.firstMiles, 0);
   return r2(first * R.carFirst / 100 + rest * R.carRest / 100);
@@ -346,136 +550,258 @@ function class4(profit, R) {
   if (profit <= R.ni4Lower) return 0;
   return r2((Math.min(profit, R.ni4Upper) - R.ni4Lower) * R.ni4Main / 100 + Math.max(profit - R.ni4Upper, 0) * R.ni4Extra / 100);
 }
-/* simple = HMRC flat mileage rate. Fuel and running costs are NOT deducted again.
-   actual = real vehicle running costs. No mileage claim. */
+/* simple = HMRC mileage rate (fuel and running costs NOT deducted again). actual = real running costs.
+   The £1,000 trading allowance is used instead of costs when it gives a bigger deduction. */
 function estimateTax(o, R) {
   var earn = num(o.earn), other = num(o.other), act = num(o.act), miles = num(o.miles);
   var claim = o.method === "simple" ? mileageClaim(o.veh, miles, R) : act;
-  var profit = Math.max(earn - other - claim, 0);
+  var costs = r2(other + claim), ta = Math.min(num(R.tradingAllowance), earn);
+  var useTA = ta > costs;
+  var deduction = useTA ? ta : costs;
+  var profit = r2(Math.max(earn - deduction, 0));
   var it = incomeTax(profit, R), ni = class4(profit, R);
-  return { claim: claim, profit: profit, it: it, ni: ni, total: r2(it + ni) };
+  return { claim: claim, costs: costs, useTA: useTA, deduction: deduction, profit: profit, it: it, ni: ni, total: r2(it + ni) };
 }
 
+/* ----- days ----- */
+function dayHours(d) {
+  var h = 0, k; for (k in (d.hrs || {})) h += num(d.hrs[k]);
+  return h > 0 ? r2(h) : num(d.hours);
+}
 function dayTotals(d, taxPct) {
   var earned = 0, k;
   for (k in (d.earn || {})) earned += num(d.earn[k]);
   var costs = num(d.fuel) + num(d.park) + num(d.other);
   var profit = r2(earned - costs);
-  var pot = profit > 0 ? r2(profit * num(taxPct) / 100) : 0;
-  return { earned: r2(earned), costs: r2(costs), profit: profit, pot: pot };
+  return { earned: r2(earned), costs: r2(costs), fuel: num(d.fuel), profit: profit, pot: profit > 0 ? r2(profit * num(taxPct) / 100) : 0, hours: dayHours(d) };
 }
-/* the tax pot is worked out on the total profit of the period, so a loss day lowers it */
+/* the tax pot is worked out on the total take-home of the period, so a loss day lowers it */
 function sumDays(days, taxPct) {
-  var t = { earned: 0, costs: 0, profit: 0, pot: 0, miles: 0, del: 0, hours: 0 };
+  var t = { earned: 0, costs: 0, fuel: 0, profit: 0, pot: 0, miles: 0, del: 0, hours: 0, days: 0 }, seen = {};
   for (var i = 0; i < days.length; i++) {
     var d = days[i], x = dayTotals(d, taxPct);
-    t.earned += x.earned; t.costs += x.costs; t.profit += x.profit;
-    t.miles += num(d.miles); t.del += num(d.del); t.hours += num(d.hours);
+    t.earned += x.earned; t.costs += x.costs; t.fuel += x.fuel; t.profit += x.profit; t.hours += x.hours;
+    t.miles += num(d.miles); t.del += num(d.del);
+    if (!seen[d.date]) { seen[d.date] = 1; t.days++; }
   }
-  ["earned", "costs", "profit"].forEach(function (k) { t[k] = r2(t[k]); });
+  ["earned", "costs", "fuel", "profit", "hours", "miles"].forEach(function (k) { t[k] = r2(t[k]); });
   t.pot = t.profit > 0 ? r2(t.profit * num(taxPct) / 100) : 0;
   return t;
 }
-function parseISO(s) { var p = s.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
-function weekStart(dt) { var d = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; }
-function inWeek(iso, now) { var a = weekStart(now), b = new Date(a); b.setDate(b.getDate() + 7); var t = parseISO(iso); return t >= a && t < b; }
-function inMonth(iso, now) { var t = parseISO(iso); return t.getFullYear() === now.getFullYear() && t.getMonth() === now.getMonth(); }
-function periodDays(days, kind, now) { return days.filter(function (d) { return kind === "week" ? inWeek(d.date, now) : kind === "month" ? inMonth(d.date, now) : true; }); }
-function taxYearRange(now) {
-  var start = new Date(now.getFullYear(), 3, 6);
-  if (now < start) start = new Date(now.getFullYear() - 1, 3, 6);
-  return { start: start, end: new Date(start.getFullYear() + 1, 3, 6) };
+function daysIn(days, r) { return days.filter(function (d) { return inRange(d.date, r); }); }
+function perHour(profit, hours) { return num(hours) > 0 ? r2(profit / num(hours)) : null; }
+function byPlatform(days) {
+  var out = {};
+  days.forEach(function (d) {
+    var k;
+    for (k in (d.earn || {})) { out[k] = out[k] || { earn: 0, hours: 0 }; out[k].earn += num(d.earn[k]); }
+    for (k in (d.hrs || {})) { out[k] = out[k] || { earn: 0, hours: 0 }; out[k].hours += num(d.hrs[k]); }
+  });
+  for (var k in out) { out[k].earn = r2(out[k].earn); out[k].hours = r2(out[k].hours); }
+  return out;
 }
-function inTaxYear(iso, now) { var r = taxYearRange(now), t = parseISO(iso); return t >= r.start && t < r.end; }
+function weeklySeries(days, sel, n) {
+  var ws = weekStart(sel), out = [];
+  for (var i = n - 1; i >= 0; i--) {
+    var s = addDays(ws, -7 * i), r = { start: s, end: addDays(s, 7) }, ds = daysIn(days, r);
+    out.push({ start: s, profit: sumDays(ds, 0).profit, worked: ds.length > 0 });
+  }
+  return out;
+}
 
+/* ----- fuel ----- */
 function fillCost(l, p) { return r2(num(l) * num(p) / 100); }
 function cheapest(fills) { var best = null; for (var i = 0; i < fills.length; i++) { var f = fills[i]; if (num(f.ppl) > 0 && (!best || num(f.ppl) < num(best.ppl))) best = f; } return best; }
 
+/* ----- export ----- */
 var NL = String.fromCharCode(10);
-function csvCell(v) { v = String(v == null ? "" : v); if (/^[-=+@]/.test(v)) v = "'" + v; return (v.indexOf(",") >= 0 || v.indexOf('"') >= 0 || v.indexOf(NL) >= 0) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+/* text cells starting with = + - @ are neutralised (CSV injection); numbers are left alone so negatives stay numbers */
+function csvCell(v) {
+  if (typeof v === "number") return String(v);
+  v = String(v == null ? "" : v); if (/^[-=+@\t\r]/.test(v)) v = "'" + v;
+  return (v.indexOf(",") >= 0 || v.indexOf('"') >= 0 || v.indexOf(NL) >= 0) ? '"' + v.replace(/"/g, '""') + '"' : v;
+}
 function toCsv(days, taxPct) {
-  var head = ["Date", "Vehicle", "Miles", "Hours", "Deliveries"].concat(PLATFORMS, ["Fuel", "Parking/tolls", "Other costs", "Earned", "Costs", "Profit", "Tax pot"]);
+  var head = ["Date", "Vehicle", "Miles", "Deliveries", "Hours"]
+    .concat(PLATFORMS.map(function (p) { return p + " £"; }), PLATFORMS.map(function (p) { return p + " hours"; }),
+      ["Fuel", "Parking/tolls", "Other costs", "Earned", "Costs", "Take-home", "Tax pot", "Note"]);
   var rows = [head.map(csvCell).join(",")];
-  var sorted = days.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
-  sorted.forEach(function (d) {
+  days.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }).forEach(function (d) {
     var t = dayTotals(d, taxPct);
-    var cells = [d.date, d.veh, num(d.miles), num(d.hours), num(d.del)]
-      .concat(PLATFORMS.map(function (p) { return num((d.earn || {})[p]); }), [num(d.fuel), num(d.park), num(d.other), t.earned, t.costs, t.profit, t.pot]);
+    var cells = [d.date, d.veh, num(d.miles), num(d.del), t.hours]
+      .concat(PLATFORMS.map(function (p) { return num((d.earn || {})[p]); }), PLATFORMS.map(function (p) { return num((d.hrs || {})[p]); }),
+        [num(d.fuel), num(d.park), num(d.other), t.earned, t.costs, t.profit, t.pot, d.note || ""]);
     rows.push(cells.map(csvCell).join(","));
   });
   return rows.join(NL);
 }
 function validBackup(o) {
-  if (!o || typeof o !== "object") return false;
-  if (!Array.isArray(o.days) || !Array.isArray(o.fills) || !Array.isArray(o.recs)) return false;
-  return o.days.every(function (d) { return d && typeof d.date === "string" && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(d.date); });
+  if (!o || typeof o !== "object" || !Array.isArray(o.days)) return false;
+  if (o.fills && !Array.isArray(o.fills)) return false;
+  if (o.recs && !Array.isArray(o.recs)) return false;
+  return o.days.every(function (d) { return d && isDate(d.date); });
+}
+function trialDaysLeft(startIso, days, now) {
+  if (!isDate(startIso)) return 0;
+  var end = addDays(parseISO(startIso), days), t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.max(0, Math.round((end - t) / 86400000));
+}
+/* a Polar licence key only counts if it is granted, not expired, from this organisation and (if set) for the Pro benefit */
+function licenceOk(lk, cfg, now) {
+  if (!lk || typeof lk !== "object" || lk.status !== "granted") return false;
+  if (cfg.organizationId && lk.organization_id && lk.organization_id !== cfg.organizationId) return false;
+  if (cfg.benefitId && lk.benefit_id !== cfg.benefitId) return false;
+  if (lk.expires_at && new Date(lk.expires_at) <= now) return false;
+  return true;
 }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-
-/* ----- new in DriverLedger ----- */
-function isoOf(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
-function dayName(dow) { return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][dow]; }
-function lastNDays(days, n, now) {
-  var out = [], base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  for (var i = n - 1; i >= 0; i--) {
-    var d = new Date(base); d.setDate(base.getDate() - i);
-    var iso = isoOf(d), ds = days.filter(function (x) { return x.date === iso; });
-    out.push({ iso: iso, dow: d.getDay(), profit: sumDays(ds, 0).profit, worked: ds.length > 0 });
-  }
-  return out;
-}
-function bestDay(days) {
-  var by = {}, best = null;
-  days.forEach(function (d) { by[d.date] = (by[d.date] || 0) + dayTotals(d, 0).profit; });
-  Object.keys(by).forEach(function (k) { if (best === null || by[k] > best.profit) best = { date: k, profit: r2(by[k]) }; });
-  return best;
-}
-function perHour(profit, hours) { return num(hours) > 0 ? r2(profit / num(hours)) : null; }
-function putAsideToday(days, now, pct) {
-  var iso = isoOf(now), ds = days.filter(function (d) { return d.date === iso; }), s = sumDays(ds, pct);
-  return { has: ds.length > 0, profit: s.profit, pot: s.pot };
-}
-function daysSince(iso, now) {
-  var a = parseISO(iso), b = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  return Math.round((b - a) / 86400000);
-}
+function normPlat(k) { k = OLD_PLAT[k] || k; return PLATFORMS.indexOf(k) >= 0 ? k : null; }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { DEFAULT_RULES: DEFAULT_RULES, PLATFORMS: PLATFORMS, num: num, r2: r2, money: money, ukDate: ukDate, mileageClaim: mileageClaim, incomeTax: incomeTax, class4: class4, estimateTax: estimateTax, dayTotals: dayTotals, sumDays: sumDays, parseISO: parseISO, weekStart: weekStart, inWeek: inWeek, inMonth: inMonth, periodDays: periodDays, taxYearRange: taxYearRange, inTaxYear: inTaxYear, fillCost: fillCost, cheapest: cheapest, toCsv: toCsv, validBackup: validBackup, esc: esc, csvCell: csvCell, isoOf: isoOf, dayName: dayName, lastNDays: lastNDays, bestDay: bestDay, perHour: perHour, putAsideToday: putAsideToday, daysSince: daysSince };
+  module.exports = { DEFAULT_RULES: DEFAULT_RULES, PLATFORMS: PLATFORMS, num: num, r2: r2, money: money, isoOf: isoOf, parseISO: parseISO, isDate: isDate, addDays: addDays, addMonths: addMonths, weekStart: weekStart, taxYearRange: taxYearRange, periodRange: periodRange, inRange: inRange, inTaxYear: inTaxYear, mtdQuarters: mtdQuarters, mileageClaim: mileageClaim, incomeTax: incomeTax, class4: class4, estimateTax: estimateTax, dayHours: dayHours, dayTotals: dayTotals, sumDays: sumDays, daysIn: daysIn, perHour: perHour, byPlatform: byPlatform, weeklySeries: weeklySeries, fillCost: fillCost, cheapest: cheapest, csvCell: csvCell, toCsv: toCsv, validBackup: validBackup, esc: esc, normPlat: normPlat, trialDaysLeft: trialDaysLeft, licenceOk: licenceOk, shortDate: shortDate, longDate: longDate };
 }
 
-/* ===== Driver Earnings Tracker - app ===== */
+/* ===== Miles & Money: app ===== */
 (function () {
   "use strict";
-  var KEY = "driverledger.v1", OLD_KEY = "driverEarningsTracker.v1";
-  var S = freshState();
-  var storageOK = true, editingId = null, lastDeleted = null, undoTimer = null, toastTimer = null, showAllDays = false;
-  var VEHICLES = ["car", "van", "motorcycle", "bicycle"];
-  var VEH_NAME = { car: "Car", van: "Van", motorcycle: "Motorbike", bicycle: "Bicycle" };
+  if (typeof document === "undefined") return;
+  var KEY = "milesmoney.v1", OLD_KEYS = ["driverledger.v1", "driverEarningsTracker.v1"], DB = "milesmoney";
+  var S;
+  var storageOK = true, editingId = null, lastDeleted = null, undoTimer = null, toastTimer = null, showAllDays = false, showAllApps = false;
+  var period = "week", sel = today(), suStep = 1, suPicked = [];
+  var VEHICLES = ["car", "van", "motorcycle", "ebike", "bicycle"];
+  var VEH_NAME = { car: "Car", van: "Van", motorcycle: "Motorbike", ebike: "E-bike", bicycle: "Bicycle" };
+  var DEFAULT_APPS = ["Uber Eats", "Deliveroo", "Just Eat"];
   var RULE_DEFS = [
     ["pa", "Personal allowance (£)"], ["basicTop", "Basic rate ends (£)"], ["higherTop", "Additional rate starts (£)"],
     ["taperStart", "Allowance reduces above (£)"], ["rBasic", "Basic rate (%)"], ["rHigher", "Higher rate (%)"], ["rAdd", "Additional rate (%)"],
     ["ni4Lower", "Class 4 starts (£)"], ["ni4Upper", "Class 4 main rate ends (£)"], ["ni4Main", "Class 4 main rate (%)"], ["ni4Extra", "Class 4 above that (%)"],
-    ["carFirst", "Car/van pence per mile, first miles"], ["carRest", "Car/van pence per mile, after"], ["firstMiles", "Miles at the higher car/van rate"], ["bike", "Motorbike pence per mile"], ["minWage", "Minimum wage per hour (£)"]
+    ["carFirst", "Car/van pence per mile, first miles"], ["carRest", "Car/van pence per mile, after"], ["firstMiles", "Miles at the higher car/van rate"], ["bike", "Motorbike pence per mile"],
+    ["tradingAllowance", "Trading allowance (£)"], ["minWage", "Minimum wage per hour (£)"]
   ];
-  var PLACES = [["Food", "food"], ["Cafe", "cafe"], ["Toilets", "public toilets"], ["Fuel", "petrol station"], ["Parking", "parking"], ["Van and lorry parking", "lorry park"], ["EV charging", "EV charging"], ["Motorway services", "motorway services"]];
+  var PLACES = [["Food", "food"], ["Cafe", "cafe"], ["Toilets", "public toilets"], ["Fuel", "petrol station"], ["EV charging", "EV charging"], ["Parking", "parking"], ["Van & lorry parking", "lorry park"], ["Motorway services", "motorway services"]];
+  S = freshState();
 
-  function freshState() { return { days: [], fills: [], recs: [], rules: clone(DEFAULT_RULES), taxPct: 20, lastBackup: "", savedAt: 0 }; }
+  /* ---------- Pro ---------- */
+  var PKEY = "milesmoney.pro", P = { key: "", inst: "", ok: false, checked: 0, trial: "", lapsed: false };
+  var inPlayApp = false;
+  try { if (document.referrer.indexOf("android-app://") === 0) sessionStorage.setItem("mm.play", "1"); inPlayApp = sessionStorage.getItem("mm.play") === "1"; } catch (e) { }
+  function loadPro() { try { var o = JSON.parse(localStorage.getItem(PKEY) || "{}"); for (var k in P) if (k in o) P[k] = o[k]; } catch (e) { } }
+  function savePro() { try { localStorage.setItem(PKEY, JSON.stringify(P)); } catch (e) { } }
+  function trialLeft() { return trialDaysLeft(P.trial, PRO.trialDays, new Date()); }
+  function isPro() { return P.ok || trialLeft() > 0; }
+  /* Polar customer-portal licence API: made for apps, needs no secret, only the key and your organisation ID */
+  function polarCall(action, payload, cb) {
+    var urls = [], base = PRO.sandbox ? "https://sandbox-api.polar.sh" : "https://api.polar.sh";
+    if (PRO.proxyUrl) urls.push(PRO.proxyUrl.replace(/\/+$/, "") + "/" + action);
+    urls.push(base + "/v1/customer-portal/license-keys/" + action);
+    payload.organization_id = PRO.organizationId;
+    (function tryUrl(i) {
+      if (i >= urls.length) return cb("network", 0, null);
+      fetch(urls[i], { method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+        .then(function (r) {
+          if (r.status >= 500) throw new Error("server");
+          return r.text().then(function (t) { var j = null; try { j = t ? JSON.parse(t) : {}; } catch (e) { } cb(null, r.status, j); });
+        })
+        .catch(function () { tryUrl(i + 1); });
+    })(0);
+  }
+  function polarError(j) {
+    var d = j && j.detail;
+    if (Array.isArray(d)) d = d.map(function (x) { return x && x.msg; }).filter(Boolean).join(", ");
+    return typeof d === "string" ? d : "";
+  }
+  function activatePro() {
+    var key = $("proKey").value.trim();
+    if (key.length < 8) { $("proMsg").textContent = "Paste the licence key from your purchase email."; return; }
+    if (!PRO.organizationId) { $("proMsg").textContent = "Pro sales are not switched on yet."; return; }
+    $("proAct").disabled = true; $("proMsg").textContent = "Checking your key…";
+    polarCall("activate", { key: key, label: ("Miles & Money " + (navigator.platform || "phone") + " " + todayISO()).slice(0, 60) }, function (err, status, j) {
+      $("proAct").disabled = false;
+      if (err) { $("proMsg").textContent = "Could not reach the licence server. Check your internet connection and try again."; return; }
+      if (status === 404) { $("proMsg").textContent = "That key was not found. Check it and try again."; return; }
+      if (status === 403) { $("proMsg").textContent = "This key is already used on the most devices allowed. Remove Pro from an old device first, or contact support."; return; }
+      if (status !== 200 || !j || !j.id) { $("proMsg").textContent = "That key did not work" + (polarError(j) ? ": " + polarError(j) : ". Check it and try again."); return; }
+      if (!licenceOk(j.license_key, PRO, new Date())) {
+        $("proMsg").textContent = "That key is not active for Miles & Money Pro (it may have ended or been refunded).";
+        polarCall("deactivate", { key: key, activation_id: j.id }, function () { });
+        return;
+      }
+      P.key = key; P.inst = j.id; P.ok = true; P.lapsed = false; P.checked = Date.now(); savePro();
+      $("proKey").value = ""; $("proMsg").textContent = ""; closePro(); renderAll(); renderPro();
+      toast("Pro is on. Thank you for supporting Miles & Money!", 5000);
+    });
+  }
+  function recheckPro() {
+    if (!P.key || !P.inst || !PRO.organizationId || navigator.onLine === false) return;
+    if (Date.now() - num(P.checked) < PRO.recheckDays * 86400000) return;
+    polarCall("validate", { key: P.key, activation_id: P.inst }, function (err, status, j) {
+      if (err) return; /* offline or server down: keep Pro, check again later */
+      if (status === 200 && licenceOk(j, PRO, new Date())) { P.ok = true; P.lapsed = false; }
+      else if (status === 200 || status === 404) { P.ok = false; P.lapsed = true; }
+      else return; /* anything unexpected: leave as it is */
+      P.checked = Date.now(); savePro(); renderAll(); renderPro();
+    });
+  }
+  function removePro() {
+    if (!window.confirm("Remove Pro from this device? You can activate the same key again later.")) return;
+    var key = P.key, inst = P.inst;
+    if (key && inst) polarCall("deactivate", { key: key, activation_id: inst }, function () { });
+    P.key = ""; P.inst = ""; P.ok = false; P.lapsed = false; savePro(); closePro(); renderAll(); renderPro();
+  }
+  function proStatusText() {
+    if (P.ok) return "Pro is active on this device.";
+    if (P.lapsed) return "Your Pro licence is no longer active (it was refunded or cancelled). Buy Pro again to get the Pro features back.";
+    var t = trialLeft();
+    if (t > 0) return "Free trial: " + t + (t === 1 ? " day" : " days") + " of Pro left.";
+    return "You are on the free version.";
+  }
+  function openPro() {
+    $("proStatus").textContent = proStatusText();
+    $("proPrice").textContent = PRO.price; $("proPriceNote").textContent = PRO.priceNote;
+    $("proBuyBox").hidden = P.ok || inPlayApp;
+    $("proRemove").hidden = !P.ok;
+    $("proMsg").textContent = ""; $("pro").hidden = false;
+  }
+  function closePro() { $("pro").hidden = true; }
+  function buyPro() {
+    if (!PRO.checkoutUrl) { toast("Pro sales open soon."); return; }
+    window.open(PRO.checkoutUrl, "_blank", "noopener");
+    $("proMsg").textContent = "After paying, your licence key arrives by email. Paste it above and tap Activate.";
+  }
+  function renderPro() {
+    var pro = isPro(), t = trialLeft();
+    $("proBadge").textContent = P.ok ? "PRO" : (t > 0 ? "TRIAL " + t + "D" : "GET PRO");
+    $("proBadge").setAttribute("aria-label", proStatusText());
+    $("proCard").innerHTML = '<div><b>' + esc(proStatusText()) + '</b></div><div class="note">' + (P.ok ? "Thank you. Licence key ends …" + esc(P.key.slice(-4)) + "." : "Real £ per hour by app, month and tax-year totals, tax estimate, quarterly figures and receipt photos.") + '</div><button ' + (P.ok ? 'class="alt" ' : "") + 'data-pro="1">' + (P.ok ? "Manage Pro" : "See Pro") + "</button>";
+    $("taxLock").hidden = pro; $("taxEst").hidden = !pro; $("taxMtd").hidden = !pro;
+    $("recLock").hidden = pro; $("recCard").hidden = !pro;
+    var tn = $("trialNudge");
+    if (!P.ok && P.trial && t <= 3) {
+      tn.style.display = "";
+      tn.innerHTML = (t > 0 ? "<b>Your Pro trial ends in " + t + (t === 1 ? " day" : " days") + ".</b> " : "<b>Your Pro trial has ended.</b> ") + "Keep real £ per hour by app, tax estimates and more for a one-off £2.99. Your days stay free forever.<br><button class=\"sm\" data-pro=\"1\">See Pro</button>";
+    } else tn.style.display = "none";
+  }
+
+  function today() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function todayISO() { return isoOf(new Date()); }
+  function freshState() { return { v: 2, profile: { name: "", apps: DEFAULT_APPS.slice(), veh: "car", setupDone: false }, days: [], fills: [], recs: [], rules: clone(DEFAULT_RULES), taxPct: 20, lastBackup: "", savedAt: 0 }; }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function $(id) { return document.getElementById(id); }
-  function pad(n) { return (n < 10 ? "0" : "") + n; }
-  function todayISO() { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
-  function isDate(s) { return typeof s === "string" && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(s); }
-  function mi(n) { return (Math.round(n * 10) / 10).toLocaleString("en-GB"); }
+  function mi(n) { return (Math.round(num(n) * 10) / 10).toLocaleString("en-GB"); }
+  function vehOk(v) { return VEHICLES.indexOf(v) >= 0 ? v : "car"; }
 
   /* ---------- storage ---------- */
+  function cleanMap(m) {
+    var out = {};
+    if (m && typeof m === "object") for (var k in m) { var p = normPlat(k), v = num(m[k]); if (p && v > 0) out[p] = r2((out[p] || 0) + v); }
+    return out;
+  }
   function adopt(o) {
-    var days = Array.isArray(o.days) ? o.days : [];
-    S.days = days.filter(function (d) { return d && isDate(d.date); }).map(function (d) {
-      var earn = {};
-      if (d.earn && typeof d.earn === "object") PLATFORMS.forEach(function (p) { var v = num(d.earn[p]); if (v > 0) earn[p] = v; });
-      return { id: String(d.id || uid()), date: d.date, veh: VEHICLES.indexOf(d.veh) >= 0 ? d.veh : "car", miles: num(d.miles), hours: num(d.hours), del: Math.round(num(d.del)), earn: earn, fuel: num(d.fuel), park: num(d.park), other: num(d.other) };
+    S.days = (Array.isArray(o.days) ? o.days : []).filter(function (d) { return d && isDate(d.date); }).map(function (d) {
+      var hrsMap = cleanMap(d.hrs), earn = cleanMap(d.earn);
+      return { id: String(d.id || uid()), date: d.date, veh: vehOk(d.veh), miles: num(d.miles), hours: Object.keys(hrsMap).length ? 0 : num(d.hours), del: Math.round(num(d.del)), earn: earn, hrs: hrsMap, fuel: num(d.fuel), park: num(d.park), other: num(d.other), note: String(d.note || "").slice(0, 120) };
     });
     S.fills = (Array.isArray(o.fills) ? o.fills : []).filter(function (f) { return f && isDate(f.date); }).map(function (f) {
       return { id: String(f.id || uid()), date: f.date, stn: String(f.stn || "").slice(0, 60), lit: num(f.lit), ppl: num(f.ppl) };
@@ -486,25 +812,27 @@ if (typeof module !== "undefined" && module.exports) {
     });
     S.rules = clone(DEFAULT_RULES);
     if (o.rules && typeof o.rules === "object") { for (var k in DEFAULT_RULES) { var v = parseFloat(o.rules[k]); if (isFinite(v) && v >= 0) S.rules[k] = v; } }
+    /* the 2026/27 mileage rate went up from 45p to 55p: move old saved defaults forward */
+    if (!o.v && S.rules.carFirst === 45) S.rules.carFirst = DEFAULT_RULES.carFirst;
     var tp = parseFloat(o.taxPct); S.taxPct = (isFinite(tp) && tp >= 0 && tp <= 100) ? tp : 20;
-    S.lastBackup = typeof o.lastBackup === "string" ? o.lastBackup : "";
+    S.lastBackup = isDate(o.lastBackup) ? o.lastBackup : "";
     S.savedAt = num(o.savedAt);
+    var pr = (o.profile && typeof o.profile === "object") ? o.profile : {};
+    var apps = Array.isArray(pr.apps) ? pr.apps.map(normPlat).filter(Boolean) : [];
+    S.days.forEach(function (d) { Object.keys(d.earn).forEach(function (k) { if (apps.indexOf(k) < 0 && !Array.isArray(pr.apps)) apps.push(k); }); });
+    S.profile = { name: String(pr.name || "").slice(0, 40), apps: apps.length ? PLATFORMS.filter(function (p) { return apps.indexOf(p) >= 0; }) : DEFAULT_APPS.slice(), veh: vehOk(pr.veh || (S.days[0] && S.days[0].veh)), setupDone: !!pr.setupDone || S.days.length > 0 };
+    S.v = 2;
   }
   function idbOpen(cb) {
     try {
-      var r = indexedDB.open("driverledger", 1);
+      var r = indexedDB.open(DB, 1);
       r.onupgradeneeded = function () { r.result.createObjectStore("kv"); };
       r.onsuccess = function () { cb(r.result); };
       r.onerror = function () { cb(null); };
       r.onblocked = function () { cb(null); };
     } catch (e) { cb(null); }
   }
-  function idbPut(json) {
-    idbOpen(function (db) { if (!db) return; try { var tx = db.transaction("kv", "readwrite"); tx.objectStore("kv").put(json, "state"); tx.oncomplete = function () { db.close(); }; tx.onerror = function () { db.close(); }; } catch (e) { } });
-  }
-  function idbClear() {
-    idbOpen(function (db) { if (!db) return; try { var tx = db.transaction("kv", "readwrite"); tx.objectStore("kv").clear(); tx.oncomplete = function () { db.close(); }; tx.onerror = function () { db.close(); }; } catch (e) { } });
-  }
+  function idbDo(fn) { idbOpen(function (db) { if (!db) return; try { var tx = db.transaction("kv", "readwrite"); fn(tx.objectStore("kv")); tx.oncomplete = tx.onerror = function () { db.close(); }; } catch (e) { } }); }
   function idbGet(cb) {
     idbOpen(function (db) {
       if (!db) return cb(null);
@@ -513,8 +841,8 @@ if (typeof module !== "undefined" && module.exports) {
     });
   }
   function load() {
-    var raw = null;
-    try { raw = localStorage.getItem(KEY); if (!raw) raw = localStorage.getItem(OLD_KEY); } catch (e) { storageOK = false; return false; }
+    var raw = null, i;
+    try { raw = localStorage.getItem(KEY); for (i = 0; !raw && i < OLD_KEYS.length; i++) raw = localStorage.getItem(OLD_KEYS[i]); } catch (e) { storageOK = false; return false; }
     if (!raw) return false;
     try { var o = JSON.parse(raw); if (o && typeof o === "object") { adopt(o); return true; } }
     catch (e) { try { localStorage.setItem(KEY + ".damaged", raw); } catch (e2) { } }
@@ -528,8 +856,12 @@ if (typeof module !== "undefined" && module.exports) {
       localStorage.setItem(KEY, json);
       if (localStorage.getItem(KEY) !== json) throw new Error("not saved");
       storageOK = true;
-    } catch (e) { storageOK = false; showBackupMsg(); return false; }
-    idbPut(json);
+    } catch (e) {
+      storageOK = false; showBackupMsg();
+      toast("This device is full or blocking storage, so that was not saved. Download a backup and delete old receipt photos.", 7000);
+      return false;
+    }
+    idbDo(function (st) { st.put(json, "state"); });
     return true;
   }
 
@@ -537,8 +869,8 @@ if (typeof module !== "undefined" && module.exports) {
   function toast(msg, ms) {
     var t = $("toast");
     if (!t) {
-      t = document.createElement("div"); t.id = "toast"; t.setAttribute("role", "status");
-      t.style.cssText = "position:fixed;left:12px;right:12px;bottom:88px;max-width:616px;margin:0 auto;background:#142018;color:#fff;padding:14px;border-radius:12px;font-size:17px;z-index:50;display:none;text-align:center";
+      t = document.createElement("div"); t.id = "toast"; t.setAttribute("role", "status"); t.setAttribute("aria-live", "polite");
+      t.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(90px + env(safe-area-inset-bottom));max-width:616px;margin:0 auto;background:#173a28;color:#fff;border:1px solid #2a6b47;padding:14px;border-radius:14px;font-size:16px;z-index:90;display:none;text-align:center";
       t.onclick = function () { t.style.display = "none"; };
       document.body.appendChild(t);
     }
@@ -549,209 +881,279 @@ if (typeof module !== "undefined" && module.exports) {
     var tabs = document.querySelectorAll(".tab"), i;
     for (i = 0; i < tabs.length; i++) tabs[i].classList.toggle("on", tabs[i].id === id);
     var bs = document.querySelectorAll("nav button");
-    for (i = 0; i < bs.length; i++) bs[i].classList.toggle("on", bs[i].getAttribute("data-tab") === id);
+    for (i = 0; i < bs.length; i++) { var on = bs[i].getAttribute("data-tab") === id; bs[i].classList.toggle("on", on); if (on) bs[i].setAttribute("aria-current", "page"); else bs[i].removeAttribute("aria-current"); }
+    if (id === "t-tax") renderTaxExtras();
     window.scrollTo(0, 0);
   }
   function setHidden(el, hide) { if (!el) return; el.style.display = hide ? "none" : ""; var p = el.previousElementSibling; if (p && p.tagName === "LABEL") p.style.display = hide ? "none" : ""; }
   function download(name, text, type) {
     var b = new Blob([text], { type: type }), a = document.createElement("a");
     a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
+  function appsShown(extra) {
+    var list = S.profile.apps.slice();
+    (extra || []).forEach(function (k) { if (list.indexOf(k) < 0) list.push(k); });
+    return PLATFORMS.filter(function (p) { return list.indexOf(p) >= 0; });
+  }
+  function dot(p) { return '<span class="dot" style="background:' + (PLAT_COLOUR[p] || "#888") + '"></span>'; }
 
-  /* ---------- home ---------- */
-  function renderBars(now) {
-    var arr = lastNDays(S.days, 7, now), max = 0, tot = 0;
-    arr.forEach(function (x) { tot += x.profit; if (Math.abs(x.profit) > max) max = Math.abs(x.profit); });
-    $("weekBars").innerHTML = arr.map(function (x, i) {
-      var h = x.worked && max > 0 ? Math.max(6, Math.round(Math.abs(x.profit) / max * 100)) : 4;
+  /* ---------- overview ---------- */
+  function periodWords() {
+    if (period === "last") return "last week";
+    if (period === "month") return MONTHS[sel.getMonth()] + " " + sel.getFullYear();
+    if (period === "taxyear") return "tax year " + taxYearLabel(taxYearRange(sel).start);
+    return "this week";
+  }
+  function renderNav() {
+    var r = periodRange(period, sel), endShow = addDays(r.end, -1), isToday = isoOf(sel) === todayISO();
+    var titles = { week: longDate(sel), last: longDate(sel), month: MONTHS[sel.getMonth()] + " " + sel.getFullYear(), taxyear: "Tax year " + taxYearLabel(r.start) };
+    var lead = { week: "This week: ", last: "Last week: ", month: "", taxyear: "" }[period];
+    $("dTitle").textContent = titles[period];
+    $("dSub").textContent = lead + shortDate(r.start, true) + " – " + shortDate(endShow, true) + (isToday ? "" : " · tap for today");
+    $("dCard").setAttribute("aria-label", isToday ? "Showing today" : "Go back to today");
+    var cs = document.querySelectorAll("#pChips .chip");
+    var names = { week: "This week", last: "Last week", month: "Month", taxyear: "Tax year" };
+    for (var i = 0; i < cs.length; i++) { var pk = cs[i].getAttribute("data-p"); cs[i].textContent = names[pk] + ((pk === "month" || pk === "taxyear") && !isPro() ? " 🔒" : ""); var on = pk === period; cs[i].classList.toggle("on", on); cs[i].setAttribute("aria-selected", on ? "true" : "false"); }
+  }
+  function shiftPeriod(dir) {
+    if (period === "month") sel = addMonths(sel, dir);
+    else if (period === "taxyear") sel = addMonths(sel, 12 * dir);
+    else sel = addDays(sel, 7 * dir);
+    renderOverview();
+  }
+  function renderOverview() {
+    if (!isPro() && (period === "month" || period === "taxyear")) period = "week";
+    var name = S.profile.name;
+    $("hello").textContent = name ? helloWord() + ", " + name : "Welcome";
+    $("who").textContent = "";
+    renderNav();
+    var r = periodRange(period, sel), ds = daysIn(S.days, r), t = sumDays(ds, S.taxPct), words = periodWords();
+    $("oTake").textContent = money(t.profit); $("oTake").classList.toggle("neg", t.profit < 0);
+    $("oTakeSub").textContent = "Earned " + money(t.earned) + " – costs " + money(t.costs) + " (incl. fuel " + money(t.fuel) + ") · " + words;
+    var pph = perHour(t.profit, t.hours);
+    $("oPph").textContent = pph === null ? "£0.00" : money(pph);
+    $("oEarn").textContent = money(t.earned);
+    $("oHours").textContent = hrs(t.hours);
+    $("oCosts").textContent = money(t.costs);
+    $("oMiles").textContent = mi(t.miles);
+    $("oDel").textContent = t.del.toLocaleString("en-GB");
+    $("oPot").textContent = money(t.pot);
+    $("oDays").textContent = t.days;
+    $("oPotNote").textContent = "Tax pot is a guide: " + S.taxPct + "% of take-home. Move it to savings each week. The Tax tab gives a closer estimate.";
+    var w = $("oWage");
+    if (pph === null) w.style.display = "none";
+    else {
+      var mw = S.rules.minWage; w.style.display = "";
+      w.className = "badge " + (pph >= mw ? "ok" : "low");
+      w.textContent = (pph >= mw ? "Above" : "Below") + " minimum wage (" + money(mw) + " an hour) after costs";
+    }
+    if (t.days && t.miles > 0) w.textContent += " · " + money(t.profit / t.miles) + " a mile";
+
+    /* by app */
+    $("oAppsTitle").textContent = { week: "Week by app", last: "Last week by app", month: "Month by app", taxyear: "Tax year by app" }[period];
+    var bp = byPlatform(ds), list = appsShown(Object.keys(bp)), anyEarn = Object.keys(bp).length > 0;
+    if (anyEarn) list.sort(function (a, b) { return ((bp[b] || {}).earn || 0) - ((bp[a] || {}).earn || 0); });
+    $("oApps").innerHTML = list.map(function (p) {
+      var x = bp[p] || { earn: 0, hours: 0 }, rate = x.hours > 0 ? money(x.earn / x.hours) + "/h" : "—";
+      if (!isPro() && x.hours > 0) rate = '<button class="lockbtn" data-pro="1">🔒 £/h with Pro</button>';
+      return '<div class="app">' + dot(p) + '<div class="nm"><b>' + esc(p) + '</b><span class="muted">' + hrs(x.hours) + ' worked</span></div><div class="rt"><b>' + rate + '</b><span class="muted">' + money(x.earn) + ' earned</span></div></div>';
+    }).join("") + (anyEarn ? '<div class="note small" style="margin-top:8px">Rate is earnings per hour on that app, before costs.</div>' : "");
+
+    /* 8 weeks */
+    var ser = weeklySeries(S.days, sel, 8), max = 0, curWs = isoOf(weekStart(sel));
+    ser.forEach(function (x) { if (Math.abs(x.profit) > max) max = Math.abs(x.profit); });
+    $("o8").innerHTML = ser.map(function (x) {
+      var h = x.worked && max > 0 ? Math.max(5, Math.round(Math.abs(x.profit) / max * 100)) : 3;
       var cls = !x.worked ? "empty" : (x.profit < 0 ? "neg" : "");
-      var val = x.worked ? ((x.profit < 0 ? "-" : "") + "£" + Math.round(Math.abs(x.profit))) : "";
-      return '<div class="bc' + (i === 6 ? " today" : "") + '"><div class="bv">' + val + '</div><div class="bw"><div class="bf ' + cls + '" style="height:' + h + '%"></div></div><div class="bl">' + dayName(x.dow) + "</div></div>";
+      return '<div class="bc' + (isoOf(x.start) === curWs ? " cur" : "") + '" title="Week of ' + shortDate(x.start, true) + ": " + money(x.profit) + '"><div class="bv">' + money0(x.profit) + '</div><div class="bw"><div class="bf ' + cls + '" style="height:' + h + '%"></div></div><div class="bl">' + shortDate(x.start) + "</div></div>";
     }).join("");
-    $("weekTotal").textContent = "Total " + money(r2(tot));
-  }
-  function renderHome() {
-    var now = new Date(), p = S.taxPct, all = sumDays(S.days, p);
-    $("welcome").style.display = S.days.length ? "none" : "";
-    var td = putAsideToday(S.days, now, p), yr = sumDays(S.days.filter(function (d) { return inTaxYear(d.date, now); }), p);
-    if (td.has) {
-      $("tdPot").textContent = money(td.pot);
-      $("tdSub").textContent = td.profit > 0 ? (p + "% of today's profit of " + money(td.profit)) : ("Today's profit is " + money(td.profit) + ", so there is nothing to put aside.");
-      $("tdBtn").style.display = "none";
-    } else {
-      $("tdPot").textContent = money(0); $("tdSub").textContent = "You have not added today yet."; $("tdBtn").style.display = "";
-    }
-    $("tdYear").textContent = "Tax pot for this tax year: " + money(yr.pot);
-    var showNudge = S.days.length >= 3 && (!S.lastBackup || daysSince(S.lastBackup, now) > 7);
+    var avg = 0, worked = ser.filter(function (x) { return x.worked; });
+    worked.forEach(function (x) { avg += x.profit; });
+    $("o8Note").textContent = "Weekly take-home after costs, weeks starting Monday." + (worked.length ? " Average " + money(avg / worked.length) + " a week worked." : "");
+    var lock8 = !isPro(); $("c8").classList.toggle("locked", lock8); $("o8").classList.toggle("blurme", lock8); $("o8Note").classList.toggle("blurme", lock8); $("c8lock").hidden = !lock8;
+
+    /* recent */
+    var rec = sortedDays().slice(0, 5);
+    $("oRecent").innerHTML = rec.length ? rec.map(entryHtml).join("") + '<button class="alt sm" data-go="t-days">See all days</button>'
+      : '<div class="note">No days logged yet.</div><button data-go="t-add">Add your first day</button>';
+
+    var showNudge = S.days.length >= 3 && (!S.lastBackup || daysSince(S.lastBackup, new Date()) > 7);
     $("nudge").style.display = showNudge ? "" : "none";
-    $("nudgeTxt").textContent = S.lastBackup ? ("Your last backup was " + daysSince(S.lastBackup, now) + " days ago.") : "You have not downloaded a backup yet.";
-
-    $("hProfit").textContent = money(all.profit);
-    $("hSub").textContent = S.days.length ? (S.days.length + (S.days.length === 1 ? " day saved" : " days saved") + " - " + mi(all.miles) + " miles") : "Add a day to see your profit";
-    $("hEarned").textContent = money(all.earned);
-    $("hTax").textContent = money(all.pot);
-    $("hMiles").textContent = mi(all.miles);
-    $("hHours").textContent = mi(all.hours);
-    $("hCosts").textContent = money(all.costs);
-    $("hPpm").textContent = all.miles > 0 ? money(all.profit / all.miles) : "-";
-    $("hPph").textContent = all.hours > 0 ? money(all.profit / all.hours) : "-";
-
-    var wd = periodDays(S.days, "week", now), w = sumDays(wd, p), m = sumDays(periodDays(S.days, "month", now), p);
-    $("wE").textContent = money(w.earned); $("wP").textContent = money(w.profit); $("wT").textContent = money(w.pot);
-    $("wMi").textContent = mi(w.miles); $("wHr").textContent = w.hours > 0 ? mi(w.hours) + " h" : "-";
-    var pph = perHour(w.profit, w.hours), best = bestDay(wd);
-    $("wPph").textContent = pph === null ? "-" : money(pph);
-    $("wBest").textContent = best ? ukDate(best.date) + " (" + money(best.profit) + ")" : "-";
-    if (pph === null) { $("wWage").style.display = "none"; }
-    else {
-      var mw = S.rules.minWage; $("wWage").style.display = "";
-      if (pph >= mw) { $("wWage").className = "badge ok"; $("wWage").textContent = "Above minimum wage (" + money(mw) + " an hour)"; }
-      else { $("wWage").className = "badge low"; $("wWage").textContent = "Below minimum wage (" + money(mw) + " an hour)"; }
-    }
-    $("mE").textContent = money(m.earned); $("mP").textContent = money(m.profit); $("mT").textContent = money(m.pot);
-    renderBars(now);
-
-    var tot = {}, sum = 0;
-    S.days.forEach(function (d) { PLATFORMS.forEach(function (pl) { var v = num((d.earn || {})[pl]); if (v > 0) { tot[pl] = (tot[pl] || 0) + v; sum += v; } }); });
-    var keys = Object.keys(tot).sort(function (a, b) { return tot[b] - tot[a]; });
-    if (!keys.length) { $("split").textContent = "Add a day with earnings and the split shows here."; }
-    else {
-      $("split").innerHTML = keys.map(function (k) {
-        var pc = Math.round(tot[k] / sum * 100);
-        return '<div style="margin:10px 0"><div class="row" style="border:0;padding:0 0 4px"><span>' + esc(k) + '</span><b>' + money(tot[k]) + " (" + pc + '%)</b></div><div class="bar" style="width:' + Math.max(pc, 2) + '%"></div></div>';
-      }).join("");
-    }
-    if (document.activeElement !== $("taxPct")) $("taxPct").value = S.taxPct;
+    $("nudgeTxt").textContent = S.lastBackup ? ("Your last backup was " + daysSince(S.lastBackup, new Date()) + " days ago.") : "Your data is only on this phone. Keep a copy safe.";
+  }
+  function helloWord() { var h = new Date().getHours(); return h < 12 ? "Morning" : h < 18 ? "Afternoon" : "Evening"; }
+  function entryHtml(d) {
+    var x = dayTotals(d, S.taxPct), apps = Object.keys(d.earn || {}).join(", ") || "No earnings";
+    var pd = parseISO(d.date);
+    return '<div class="ent" data-edit="' + esc(d.id) + '" role="button" tabindex="0"><div><b>' + WEEKDAYS[pd.getDay()].slice(0, 3) + " " + shortDate(pd) + '</b><div class="muted small">' + esc(apps) + " · " + mi(d.miles) + " mi" + (x.hours ? " · " + hrs(x.hours) : "") + (d.note ? " · " + esc(d.note) : "") + '</div></div><div class="r"><b class="' + (x.profit < 0 ? "negt" : "pos") + '">' + money(x.profit) + '</b><div class="muted small">of ' + money(x.earned) + "</div></div></div>";
   }
 
-  /* ---------- add / edit day ---------- */
-  function buildPlatGrid() {
-    $("platGrid").innerHTML = PLATFORMS.map(function (p, i) {
-      return '<div><label for="p_' + i + '">' + esc(p) + '</label><input id="p_' + i + '" type="number" inputmode="decimal" min="0" step="any" placeholder="0.00"></div>';
+  /* ---------- add / edit ---------- */
+  function buildPlatForm(extra) {
+    var list = showAllApps ? PLATFORMS.slice() : appsShown(extra);
+    var keep = readPlatValues();
+    $("platForm").innerHTML = list.map(function (p) {
+      var i = PLATFORMS.indexOf(p);
+      return '<div class="plat"><div class="ph">' + dot(p) + esc(p) + '</div><div class="grid"><div><label for="pe_' + i + '">Earned (£)</label><input id="pe_' + i + '" data-pe="' + i + '" type="number" inputmode="decimal" min="0" step="any" placeholder="0.00"></div><div><label for="ph_' + i + '">Hours on app</label><input id="ph_' + i + '" data-ph="' + i + '" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div></div></div>';
     }).join("");
+    writePlatValues(keep);
+    $("btnMoreApps").style.display = (showAllApps || list.length >= PLATFORMS.length) ? "none" : "";
+  }
+  function readPlatValues() {
+    var earn = {}, hm = {};
+    PLATFORMS.forEach(function (p, i) { var e = $("pe_" + i), h = $("ph_" + i); if (e && num(e.value) > 0) earn[p] = num(e.value); if (h && num(h.value) > 0) hm[p] = num(h.value); });
+    return { earn: earn, hrs: hm };
+  }
+  function writePlatValues(v) {
+    PLATFORMS.forEach(function (p, i) { var e = $("pe_" + i), h = $("ph_" + i); if (e) e.value = v.earn[p] || ""; if (h) h.value = v.hrs[p] || ""; });
   }
   function readForm() {
-    var earn = {};
-    PLATFORMS.forEach(function (p, i) { var v = num($("p_" + i).value); if (v > 0) earn[p] = v; });
-    return { date: $("fDate").value, veh: $("fVeh").value, miles: num($("fMiles").value), hours: num($("fHours").value), del: Math.round(num($("fDel").value)), earn: earn, fuel: num($("fFuel").value), park: num($("fPark").value), other: num($("fOther").value) };
+    var pv = readPlatValues();
+    return { date: $("fDate").value, veh: vehOk($("fVeh").value), miles: num($("fMiles").value), hours: 0, del: Math.round(num($("fDel").value)), earn: pv.earn, hrs: pv.hrs, fuel: num($("fFuel").value), park: num($("fPark").value), other: num($("fOther").value), note: $("fNote").value.trim().slice(0, 120) };
   }
   function fillForm(d) {
-    $("fDate").value = d.date; $("fVeh").value = d.veh;
-    $("fMiles").value = d.miles || ""; $("fHours").value = d.hours || ""; $("fDel").value = d.del || "";
-    PLATFORMS.forEach(function (p, i) { $("p_" + i).value = (d.earn && d.earn[p]) || ""; });
-    $("fFuel").value = d.fuel || ""; $("fPark").value = d.park || ""; $("fOther").value = d.other || "";
+    var hm = clone(d.hrs || {});
+    /* older entries kept one total for hours: put it against the app that paid most */
+    if (!Object.keys(hm).length && num(d.hours) > 0) {
+      var top = Object.keys(d.earn || {}).sort(function (a, b) { return d.earn[b] - d.earn[a]; })[0] || "Other";
+      hm[top] = num(d.hours);
+    }
+    buildPlatForm(Object.keys(d.earn || {}).concat(Object.keys(hm)));
+    $("fDate").value = d.date; $("fVeh").value = vehOk(d.veh);
+    $("fMiles").value = d.miles || ""; $("fDel").value = d.del || "";
+    writePlatValues({ earn: d.earn || {}, hrs: hm });
+    $("fFuel").value = d.fuel || ""; $("fPark").value = d.park || ""; $("fOther").value = d.other || ""; $("fNote").value = d.note || "";
     liveTotals();
   }
-  function clearForm(keepDate) {
-    var date = keepDate ? $("fDate").value : todayISO(), veh = $("fVeh").value;
-    fillForm({ date: date || todayISO(), veh: veh, miles: 0, hours: 0, del: 0, earn: {}, fuel: 0, park: 0, other: 0 });
-  }
+  function blankDay(date) { return { date: date || todayISO(), veh: S.profile.veh, miles: 0, del: 0, earn: {}, hrs: {}, fuel: 0, park: 0, other: 0, note: "" }; }
   function setEditing(id) {
     editingId = id;
     $("addTitle").textContent = id ? "Edit day" : "Add a day";
-    $("btnSave").textContent = id ? "Save changes" : "Add this day";
+    $("addLead").textContent = id ? "Change what you need, then tap Save changes." : "Type what each app paid you and what it cost you to work.";
+    $("btnSave").textContent = id ? "Save changes" : "Save day";
     $("btnCancel").style.display = id ? "" : "none";
     $("btnCopy").style.display = id ? "none" : "";
   }
   function liveTotals() {
-    var x = dayTotals(readForm(), S.taxPct);
-    $("lvE").textContent = money(x.earned); $("lvC").textContent = money(x.costs); $("lvP").textContent = money(x.profit); $("lvT").textContent = money(x.pot);
+    var d = readForm(), x = dayTotals(d, S.taxPct), pph = perHour(x.profit, x.hours);
+    $("lvTake").textContent = money(x.profit); $("lvTake").classList.toggle("neg", x.profit < 0);
+    $("lvSub").textContent = "Earned " + money(x.earned) + " – costs " + money(x.costs) + (pph !== null ? " · " + money(pph) + " an hour" : "") + " · tax pot " + money(x.pot);
+    var same = S.days.filter(function (o) { return o.date === d.date && o.id !== editingId; });
+    $("dupWarn").style.display = same.length ? "" : "none";
+    if (same.length) $("dupWarn").textContent = "You already have " + (same.length === 1 ? "an entry" : same.length + " entries") + " for this date. Saving adds another (fine for a second shift). To change the first one, open it from Days.";
   }
   function saveDay() {
     var d = readForm();
     if (!isDate(d.date)) { toast("Pick the date first."); return; }
-    var hasEarn = Object.keys(d.earn).length > 0;
-    if (!hasEarn && !d.miles && !d.fuel && !d.park && !d.other && !d.hours) { toast("Add some miles, earnings or costs first."); return; }
+    if (!Object.keys(d.earn).length && !d.miles && !d.fuel && !d.park && !d.other && !Object.keys(d.hrs).length) { toast("Add some earnings, miles or costs first."); return; }
+    if (parseISO(d.date) > addDays(today(), 1)) { toast("That date is in the future. Check the date."); return; }
     var before = S.days.slice();
     if (editingId) {
       var idx = -1; S.days.forEach(function (x, i) { if (x.id === editingId) idx = i; });
       d.id = editingId; if (idx >= 0) S.days[idx] = d; else S.days.push(d);
     } else { d.id = uid(); S.days.push(d); }
     if (!save()) { S.days = before; renderAll(); return; }
-    var wasEdit = !!editingId;
-    setEditing(null); clearForm(true); renderAll();
-    toast(wasEdit ? "Changes saved." : "Day saved. Profit " + money(dayTotals(d, S.taxPct).profit) + ".");
+    var wasEdit = !!editingId, x = dayTotals(d, S.taxPct);
+    setEditing(null); clearForm(true); sel = parseISO(d.date); renderAll();
+    toast(wasEdit ? "Changes saved." : "Saved. Take-home " + money(x.profit) + (x.pot ? ", put aside " + money(x.pot) + " for tax." : "."));
+    showTab("t-over");
   }
+  function clearForm(keepDate) { var date = keepDate ? $("fDate").value : todayISO(); fillForm(blankDay(isDate(date) ? date : todayISO())); }
   function sortedDays() { return S.days.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : (a.id < b.id ? 1 : -1); }); }
+  function findDay(id) { for (var i = 0; i < S.days.length; i++) if (S.days[i].id === id) return S.days[i]; return null; }
+  function editDay(id) { var d = findDay(id); if (!d) return; setEditing(d.id); fillForm(d); showTab("t-add"); }
+  function copyLast() {
+    /* copy the newest entry that has miles or hours, so a small second-shift entry is skipped */
+    var list = sortedDays().filter(function (x) { return num(x.miles) > 0 || dayHours(x) > 0; });
+    if (!list.length) { toast("No saved day with miles or hours to copy yet."); return; }
+    var d = list[0], hm = clone(d.hrs || {});
+    fillForm({ date: $("fDate").value || todayISO(), veh: d.veh, miles: d.miles, del: 0, earn: {}, hrs: hm, hours: d.hours, fuel: 0, park: 0, other: 0, note: "" });
+    toast("Copied miles and hours from " + ukDate(d.date) + ". Now add your earnings.");
+  }
+
+  /* ---------- days list ---------- */
   function renderDays() {
     var list = sortedDays(), box = $("dayList");
-    if (!list.length) { box.innerHTML = '<div class="note">Nothing here yet. Add your first day above.</div>'; return; }
-    var shown = showAllDays ? list : list.slice(0, 60);
-    box.innerHTML = shown.map(function (d) {
-      var x = dayTotals(d, S.taxPct), id = esc(d.id);
-      return '<div class="day"><div class="row"><b>' + esc(ukDate(d.date)) + '</b><span>' + esc(VEH_NAME[d.veh] || "Car") + " - " + mi(d.miles) + " mi" + (d.hours ? " - " + mi(d.hours) + " h" : "") + '</span></div>' +
-        '<div class="row"><span>Earned</span><b>' + money(x.earned) + '</b></div><div class="row"><span>Costs</span><b>' + money(x.costs) + '</b></div>' +
-        '<div class="row"><span>Profit</span><b class="' + (x.profit >= 0 ? "ok" : "") + '">' + money(x.profit) + '</b></div>' +
-        '<button class="alt" data-act="edit" data-id="' + id + '">Edit</button><button class="red" data-act="del" data-id="' + id + '">Delete</button></div>';
-    }).join("") + (list.length > shown.length ? '<button class="alt" data-act="more">Show all ' + list.length + ' days</button>' : "");
-  }
-  function findDay(id) { for (var i = 0; i < S.days.length; i++) if (S.days[i].id === id) return S.days[i]; return null; }
-  function dayClick(e) {
-    var b = e.target.closest ? e.target.closest("button[data-act]") : null; if (!b) return;
-    var act = b.getAttribute("data-act"), id = b.getAttribute("data-id");
-    if (act === "more") { showAllDays = true; renderDays(); return; }
-    var d = findDay(id); if (!d) return;
-    if (act === "edit") { fillForm(d); setEditing(d.id); showTab("t-add"); toast("Change what you need, then tap Save changes."); }
-    if (act === "del") {
-      S.days = S.days.filter(function (x) { return x.id !== id; });
-      if (editingId === id) { setEditing(null); clearForm(true); }
-      lastDeleted = d; save(); renderAll();
-      $("undoBox").innerHTML = '<div class="card warn">Day ' + esc(ukDate(d.date)) + ' deleted. <button data-act="undo">Undo</button></div>';
-      clearTimeout(undoTimer); undoTimer = setTimeout(function () { $("undoBox").innerHTML = ""; lastDeleted = null; }, 12000);
+    if (!list.length) { box.innerHTML = '<div class="card"><div class="note">Nothing here yet.</div><button data-go="t-add">Add your first day</button></div>'; return; }
+    var shown = showAllDays ? list : list.slice(0, 90), html = "", cur = "", group = [];
+    function flush() {
+      if (!group.length) return;
+      var t = sumDays(group, S.taxPct), md = parseISO(group[0].date);
+      html += '<div class="mhead"><span>' + MONTHS[md.getMonth()] + " " + md.getFullYear() + '</span><span class="' + (t.profit < 0 ? "negt" : "pos") + '">' + money(t.profit) + '</span></div><div class="card" style="margin-top:6px">' + group.map(function (d) {
+        return entryHtml(d) + '<div style="text-align:right;margin-top:-6px"><button class="red sm" data-del="' + esc(d.id) + '">Delete</button></div>';
+      }).join("") + "</div>";
+      group = [];
     }
+    shown.forEach(function (d) { var k = d.date.slice(0, 7); if (k !== cur) { flush(); cur = k; } group.push(d); });
+    flush();
+    if (list.length > shown.length) html += '<button class="alt" data-more="1">Show all ' + list.length + " entries</button>";
+    box.innerHTML = html;
   }
-  function undoClick(e) {
-    var b = e.target.closest ? e.target.closest("button[data-act='undo']") : null; if (!b || !lastDeleted) return;
-    S.days.push(lastDeleted); lastDeleted = null; $("undoBox").innerHTML = ""; save(); renderAll(); toast("Day restored.");
-  }
-  function copyLast() {
-    var list = sortedDays();
-    if (!list.length) { toast("No saved day to copy yet."); return; }
-    var d = list[0];
-    fillForm({ date: todayISO(), veh: d.veh, miles: d.miles, hours: d.hours, del: d.del, earn: {}, fuel: 0, park: 0, other: 0 });
-    toast("Copied miles and hours from " + ukDate(d.date) + ". Now add your earnings.");
+  function deleteDay(id) {
+    var d = findDay(id); if (!d) return;
+    S.days = S.days.filter(function (x) { return x.id !== id; });
+    if (editingId === id) { setEditing(null); clearForm(false); }
+    lastDeleted = d; save(); renderAll();
+    $("undoBox").innerHTML = '<div class="card warn">Entry for ' + esc(ukDate(d.date)) + ' deleted. <button class="sm" data-undo="1">Undo</button></div>';
+    clearTimeout(undoTimer); undoTimer = setTimeout(function () { $("undoBox").innerHTML = ""; lastDeleted = null; }, 12000);
   }
 
   /* ---------- tax ---------- */
   function syncMethod() {
     var m = $("xMethod").value, v = $("xVeh").value;
-    setHidden($("xAct"), m !== "actual"); $("xActLbl").style.display = m === "actual" ? "" : "none";
+    setHidden($("xAct"), m !== "actual");
     setHidden($("xVeh"), m === "actual"); setHidden($("xMiles"), m === "actual");
     var note = m === "simple"
-      ? "The flat rate already covers fuel, insurance, repairs and servicing. Do not add them again below. Parking and tolls can be claimed on top."
-      : "Add the real running costs of the vehicle: fuel, insurance, repairs, servicing. You cannot also claim the mileage rate. You usually cannot switch later for the same vehicle.";
-    if (m === "simple" && v === "bicycle") note += " HMRC's flat mileage rates do not list bicycles for the self-employed, so riders on bikes normally use Actual running costs. Check GOV.UK.";
+      ? "The mileage rate already covers fuel, insurance, repairs and servicing. Do not add them again below. Parking and tolls go in other costs."
+      : "Add the real running costs of the vehicle: fuel or charging, insurance, repairs, servicing, MOT, road tax. You cannot also claim the mileage rate.";
+    if (m === "simple" && v === "bicycle") note += " HMRC's simplified mileage rates for the self-employed do not cover bicycles, so riders normally use actual costs. Check GOV.UK.";
     $("methodNote").textContent = note;
   }
+  function selTaxYear() { var ty = taxYearRange(new Date()); return $("xYear").value === "last" ? taxYearRange(addDays(ty.start, -1)) : ty; }
+  function buildYearSelect() {
+    var ty = taxYearRange(new Date()), last = taxYearRange(addDays(ty.start, -1));
+    $("xYear").innerHTML = '<option value="this">This tax year ' + taxYearLabel(ty.start) + '</option><option value="last">Last tax year ' + taxYearLabel(last.start) + "</option>";
+    var now = today(); if (now.getMonth() < 1 || (now.getMonth() >= 10)) $("xYear").value = "last"; /* Nov to Jan: people are filing last year */
+  }
   function useDayTotals() {
-    var now = new Date(), r = taxYearRange(now);
-    var ds = S.days.filter(function (d) { return inTaxYear(d.date, now); });
-    if (!ds.length) { $("xOut").innerHTML = '<div class="card warn note">No saved days in this tax year yet. Add days first, or type the figures yourself.</div>'; return; }
-    var earned = 0, other = 0, fuel = 0, miles = 0, last = ds[0];
-    ds.forEach(function (d) { earned += dayTotals(d, 0).earned; other += num(d.park) + num(d.other); fuel += num(d.fuel); miles += num(d.miles); if (d.date >= last.date) last = d; });
-    $("xEarn").value = r2(earned); $("xOther").value = r2(other); $("xAct").value = r2(fuel); $("xMiles").value = r2(miles);
-    $("xVeh").value = last.veh === "van" ? "car" : last.veh;
+    var r = selTaxYear(), ds = daysIn(S.days, r);
+    if (!ds.length) { $("xOut").innerHTML = '<div class="card warn note">No days logged in that tax year yet. Add days first, or type the figures yourself.</div>'; return; }
+    var t = sumDays(ds, 0), other = 0, last = ds[0], vc = {};
+    ds.forEach(function (d) { other += num(d.park) + num(d.other); if (d.date >= last.date) last = d; vc[d.veh] = (vc[d.veh] || 0) + num(d.miles); });
+    var main = Object.keys(vc).sort(function (a, b) { return vc[b] - vc[a]; })[0] || last.veh;
+    $("xEarn").value = t.earned; $("xOther").value = r2(other); $("xAct").value = t.fuel; $("xMiles").value = t.miles;
+    $("xVeh").value = main === "van" ? "car" : main === "ebike" ? "bicycle" : main;
     syncMethod();
-    var endShow = new Date(r.end.getFullYear(), r.end.getMonth(), r.end.getDate() - 1);
-    $("xOut").innerHTML = '<div class="card note">Used ' + ds.length + (ds.length === 1 ? " day" : " days") + " from " + esc(ukDate(r.start.getFullYear() + "-" + pad(r.start.getMonth() + 1) + "-" + pad(r.start.getDate()))) + " to " + esc(ukDate(endShow.getFullYear() + "-" + pad(endShow.getMonth() + 1) + "-" + pad(endShow.getDate()))) + ". Fuel is put in the running costs box. Parking, tolls and other costs are in the other costs box.</div>";
+    $("xOut").innerHTML = '<div class="card note">Used ' + ds.length + (ds.length === 1 ? " entry" : " entries") + " from " + shortDate(r.start, true) + " to " + shortDate(addDays(r.end, -1), true) + ". Fuel is in the running costs box; for actual costs add insurance, repairs and servicing to it. Parking, tolls and other costs are in the other costs box.</div>";
+    estimate();
   }
   function estimate() {
     var o = { method: $("xMethod").value, veh: $("xVeh").value, earn: $("xEarn").value, other: $("xOther").value, act: $("xAct").value, miles: $("xMiles").value };
-    if (!num(o.earn)) { $("xOut").innerHTML = '<div class="card warn note">Type your earnings for the year first.</div>'; return; }
+    if (!num(o.earn)) { $("xOut").innerHTML = '<div class="card warn note">Type your earnings for the year first, or tap Fill in from my days.</div>'; return; }
     var e = estimateTax(o, S.rules), R = S.rules, html = "";
-    html += '<div class="card hero"><div class="lbl">Estimated tax and Class 4 NI</div><div class="big">' + money(e.total) + '</div><div>' + (e.profit > 0 ? Math.round(e.total / e.profit * 100) + "% of your profit" : "No tax on this profit") + '</div></div>';
-    html += '<div class="card"><div class="row"><span>' + (o.method === "simple" ? "Mileage claim" : "Running costs claimed") + '</span><b>' + money(e.claim) + '</b></div>' +
+    html += '<div class="card hero"><div class="lbl">Estimated income tax + Class 4 NI</div><div class="big">' + money(e.total) + '</div><div class="sub">' + (e.profit > 0 ? Math.round(e.total / num(o.earn) * 100) + "% of your earnings · " + money(e.total / 52) + " a week to put aside" : "No tax due on this profit") + "</div></div>";
+    html += '<div class="card"><div class="row"><span>Earnings</span><b>' + money(num(o.earn)) + "</b></div>" +
+      (e.useTA ? '<div class="row"><span>£1,000 trading allowance (better than your costs of ' + money(e.costs) + ")</span><b>-" + money(e.deduction) + "</b></div>"
+        : '<div class="row"><span>' + (o.method === "simple" ? "Mileage claim" : "Running costs") + '</span><b>-' + money(e.claim) + '</b></div><div class="row"><span>Other costs</span><b>-' + money(num(o.other)) + "</b></div>") +
       '<div class="row"><span>Taxable profit</span><b>' + money(e.profit) + '</b></div>' +
       '<div class="row"><span>Income tax</span><b>' + money(e.it) + '</b></div>' +
-      '<div class="row"><span>Class 4 National Insurance</span><b>' + money(e.ni) + '</b></div>' +
-      '<div class="row"><span>Put aside per month</span><b>' + money(e.total / 12) + '</b></div></div>';
+      '<div class="row"><span>Class 4 National Insurance</span><b>' + money(e.ni) + "</b></div></div>";
     var flat = mileageClaim(o.veh, num(o.miles), R), actual = num(o.act);
-    if (flat > 0 && actual > 0) html += '<div class="card note">Flat rate claim: <b>' + money(flat) + '</b>. Your running costs: <b>' + money(actual) + '</b>. ' + (flat >= actual ? "The flat rate gives the bigger claim." : "Actual costs give the bigger claim.") + ' Think before you choose: you usually cannot switch later for the same vehicle.</div>';
-    var now = new Date(), ds = S.days.filter(function (d) { return inTaxYear(d.date, now); });
-    if (ds.length) html += '<div class="card note">Your tax pot at ' + S.taxPct + '% of day profit is <b>' + money(sumDays(ds, S.taxPct).pot) + '</b> this tax year.</div>';
-    html += '<div class="card warn note">Not included: Scottish rates, student loan, other jobs or income, the £1,000 trading allowance, pension and Gift Aid. Class 2 is treated as paid when profit is £7,105 or more. If your profit is over £' + R.taperStart.toLocaleString("en-GB") + ' the allowance reduces and this is built in. Estimate only: check GOV.UK.</div>';
+    if (flat > 0 && actual > 0) html += '<div class="card note">Mileage rate claim: <b>' + money(flat) + "</b>. Your running costs: <b>" + money(actual) + "</b>. " + (flat >= actual ? "The mileage rate gives the bigger claim." : "Actual costs give the bigger claim.") + " You usually cannot switch later for the same vehicle.</div>";
+    if (e.total > 1000) html += '<div class="card note">Bills over £1,000 usually mean <b>payments on account</b>: on 31 January you pay this year\'s bill plus half of next year\'s in advance, then the other half on 31 July. Plan for it.</div>';
+    html += '<div class="card warn note">Not included: Scottish rates, student loan, other jobs or income, pension and Gift Aid. Class 2 is treated as paid when profit is £7,105 or more. Estimate only: check GOV.UK.</div>';
     $("xOut").innerHTML = html;
+  }
+  function renderTaxExtras() {
+    var now = today(), y = now.getMonth() === 0 ? now.getFullYear() : now.getFullYear() + 1, dl = new Date(y, 0, 31), left = daysSince(isoOf(now), dl);
+    var ty = taxYearRange(addDays(new Date(y, 0, 31), -366));
+    $("deadlineCard").innerHTML = '<div class="lbl">Next Self Assessment deadline</div><div class="val">31 January ' + y + '</div><div class="note">' + (left === 0 ? "That is today." : left + " days to file online and pay for the " + taxYearLabel(ty.start) + " tax year.") + "</div>";
+    var r = selTaxYear(), qs = mtdQuarters(r.start);
+    $("mtd").innerHTML = '<div class="muted small" style="margin-top:8px">Tax year ' + taxYearLabel(r.start) + "</div>" + qs.map(function (q, i) {
+      var t = sumDays(daysIn(S.days, q), 0);
+      return '<div class="row"><span><b>Q' + (i + 1) + "</b> " + shortDate(q.start) + " – " + shortDate(addDays(q.end, -1)) + '<br><span class="muted small">Update due ' + shortDate(q.due, true) + " · " + mi(t.miles) + " mi</span></span><span style=\"text-align:right\"><b>" + money(t.earned) + '</b><br><span class="muted small">costs ' + money(t.costs) + "</span></span></div>";
+    }).join("");
   }
   function buildRules() {
     $("rulesGrid").innerHTML = RULE_DEFS.map(function (d) {
@@ -765,36 +1167,32 @@ if (typeof module !== "undefined" && module.exports) {
   function renderFuel() {
     var list = S.fills.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
     var litres = 0, spent = 0; S.fills.forEach(function (f) { litres += num(f.lit); spent += fillCost(f.lit, f.ppl); });
-    var best = cheapest(S.fills), info = "";
-    if (S.fills.length) {
-      info = "Cheapest seen: <b>" + (Math.round(num(best.ppl) * 10) / 10) + "p per litre</b>" + (best.stn ? " at " + esc(best.stn) : "") + " on " + esc(ukDate(best.date)) + ". " +
-        "Average: <b>" + (litres > 0 ? (Math.round(spent / litres * 1000) / 10) : 0) + "p</b> per litre. Total: " + mi(litres) + " litres, " + money(spent) + ".";
-    } else info = "No fill-ups yet. Add one above to see your cheapest price.";
-    $("fuelInfo").innerHTML = info;
-    $("fuelList").innerHTML = list.map(function (f) {
-      return '<div class="row"><span>' + esc(ukDate(f.date)) + (f.stn ? " - " + esc(f.stn) : "") + "<br>" + mi(f.lit) + " L at " + (Math.round(num(f.ppl) * 10) / 10) + 'p</span><span><b>' + money(fillCost(f.lit, f.ppl)) + '</b> <button class="red" data-fdel="' + esc(f.id) + '">Delete</button></span></div>';
+    var best = cheapest(S.fills);
+    $("fuelInfo").innerHTML = S.fills.length ? "Cheapest seen: <b>" + (Math.round(num(best.ppl) * 10) / 10) + "p a litre</b>" + (best.stn ? " at " + esc(best.stn) : "") + " on " + esc(ukDate(best.date)) + ". Average <b>" + (litres > 0 ? Math.round(spent / litres * 1000) / 10 : 0) + "p</b>. Total " + mi(litres) + " litres, " + money(spent) + "." : "No fill-ups yet. Add one to track your cheapest price.";
+    $("fuelList").innerHTML = list.slice(0, 50).map(function (f) {
+      return '<div class="row"><span>' + esc(ukDate(f.date)) + (f.stn ? " · " + esc(f.stn) : "") + '<br><span class="muted small">' + mi(f.lit) + " L at " + (Math.round(num(f.ppl) * 10) / 10) + 'p</span></span><span><b>' + money(fillCost(f.lit, f.ppl)) + '</b> <button class="red sm" data-fdel="' + esc(f.id) + '" aria-label="Delete fill-up">Delete</button></span></div>';
     }).join("");
   }
   function liveFill() { $("gCost").textContent = money(fillCost($("gLit").value, $("gPpl").value)); }
   function addFill() {
-    var lit = num($("gLit").value), ppl = num($("gPpl").value), date = $("gDate").value || todayISO();
+    var lit = num($("gLit").value), ppl = num($("gPpl").value), date = isDate($("gDate").value) ? $("gDate").value : todayISO();
     if (!lit || !ppl) { toast("Type the litres and the price per litre."); return; }
-    if (ppl < 20 || ppl > 400) { toast("Price per litre is in pence, for example 142.9."); return; }
+    if (ppl < 20 || ppl > 400) { toast("Price per litre is in pence, for example 139.9."); return; }
     var f = { id: uid(), date: date, stn: $("gStn").value.trim().slice(0, 60), lit: lit, ppl: ppl };
     S.fills.push(f);
     if (!save()) { S.fills.pop(); renderFuel(); return; }
     $("gLit").value = ""; $("gPpl").value = ""; $("gStn").value = ""; liveFill(); renderFuel();
     var cost = fillCost(lit, ppl);
-    $("fuelMsg").innerHTML = '<div class="card warn">Fill-up saved. Fuel money counts in your profit when it is in a day. <button data-addfuel="' + cost + '" data-date="' + esc(date) + '">Add ' + money(cost) + ' to fuel on ' + esc(ukDate(date)) + '</button></div>';
+    $("fuelMsg").innerHTML = '<div class="card warn">Fill-up saved. It only counts in your take-home once it is in a day. <button class="sm" data-addfuel="' + cost + '" data-date="' + esc(date) + '">Add ' + money(cost) + " to " + esc(ukDate(date)) + "</button></div>";
   }
   function addFuelToDay(cost, date) {
     var ds = S.days.filter(function (d) { return d.date === date; });
     if (ds.length) {
       var before = ds[0].fuel; ds[0].fuel = r2(num(ds[0].fuel) + cost);
       if (!save()) { ds[0].fuel = before; return; }
-      renderAll(); toast("Added to the fuel on your day " + ukDate(date) + ".");
+      renderAll(); toast("Added to the fuel on " + ukDate(date) + ".");
     } else {
-      setEditing(null); fillForm({ date: date, veh: $("fVeh").value, miles: 0, hours: 0, del: 0, earn: {}, fuel: cost, park: 0, other: 0 });
+      setEditing(null); var b = blankDay(date); b.fuel = cost; fillForm(b);
       showTab("t-add"); toast("Now add your miles and earnings, then save the day.");
     }
     $("fuelMsg").innerHTML = "";
@@ -804,7 +1202,7 @@ if (typeof module !== "undefined" && module.exports) {
   function shrink(file, cb) {
     var url = URL.createObjectURL(file), img = new Image();
     img.onload = function () {
-      var w = img.naturalWidth, h = img.naturalHeight, s = Math.min(1, 900 / Math.max(w, h)), c = document.createElement("canvas");
+      var w = img.naturalWidth, h = img.naturalHeight, s = Math.min(1, 1000 / Math.max(w, h)), c = document.createElement("canvas");
       c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
       var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url); cb(c.toDataURL("image/jpeg", 0.6));
@@ -813,40 +1211,37 @@ if (typeof module !== "undefined" && module.exports) {
     img.src = url;
   }
   function addReceipt() {
-    var label = $("rLbl").value.trim().slice(0, 80), amt = num($("rAmt").value), date = $("rDate").value || todayISO(), file = $("rFile").files && $("rFile").files[0];
+    var label = $("rLbl").value.trim().slice(0, 80), amt = num($("rAmt").value), date = isDate($("rDate").value) ? $("rDate").value : todayISO(), file = $("rFile").files && $("rFile").files[0];
     if (!label && !amt && !file) { toast("Add a label, an amount or a photo."); return; }
     function finish(img) {
-      var r = { id: uid(), date: date, label: label, amt: amt, img: img || "" };
-      S.recs.push(r);
-      if (!save()) { S.recs.pop(); renderRecs(); toast("No space left on this device for photos. Download a backup, then delete old receipts.", 6000); return; }
+      S.recs.push({ id: uid(), date: date, label: label, amt: amt, img: img || "" });
+      if (!save()) { S.recs.pop(); renderRecs(); return; }
       $("rLbl").value = ""; $("rAmt").value = ""; $("rFile").value = ""; renderRecs(); toast("Receipt saved.");
     }
-    if (file) { shrink(file, function (img) { if (!img) { toast("That photo could not be read. Try another one."); return; } finish(img); }); }
+    if (file) shrink(file, function (img) { if (!img) { toast("That photo could not be read. Try another one."); return; } finish(img); });
     else finish("");
   }
   function renderRecs() {
     var list = S.recs.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }), tot = 0;
     S.recs.forEach(function (r) { tot += num(r.amt); });
     $("recList").innerHTML = (S.recs.length ? '<div class="note" style="margin-top:8px">' + S.recs.length + " receipts, total " + money(tot) + "</div>" : "") + list.map(function (r) {
-      return '<div class="row" style="align-items:center"><span>' + (r.img ? '<img alt="Receipt photo" data-big="' + esc(r.id) + '" src="' + esc(r.img) + '" style="width:56px;height:56px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:8px">' : "") +
-        esc(ukDate(r.date)) + " - " + esc(r.label || "Receipt") + '</span><span><b>' + (r.amt ? money(r.amt) : "") + '</b> <button class="red" data-rdel="' + esc(r.id) + '">Delete</button></span></div>';
+      return '<div class="row"><span>' + (r.img ? '<img alt="Receipt photo, tap to enlarge" data-big="' + esc(r.id) + '" src="' + esc(r.img) + '" style="width:52px;height:52px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:8px;cursor:zoom-in">' : "") +
+        esc(ukDate(r.date)) + " · " + esc(r.label || "Receipt") + '</span><span><b>' + (r.amt ? money(r.amt) : "") + '</b> <button class="red sm" data-rdel="' + esc(r.id) + '" aria-label="Delete receipt">Delete</button></span></div>';
     }).join("");
   }
   function showBig(id) {
     var r = null; S.recs.forEach(function (x) { if (x.id === id) r = x; }); if (!r || !r.img) return;
-    var o = document.createElement("div"); o.id = "bigPic";
-    o.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:60;display:flex;align-items:center;justify-content:center;padding:12px";
+    var o = document.createElement("div");
+    o.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:95;display:flex;align-items:center;justify-content:center;padding:12px";
     var im = document.createElement("img"); im.src = r.img; im.alt = "Receipt photo"; im.style.cssText = "max-width:100%;max-height:100%;border-radius:8px";
     o.appendChild(im); o.onclick = function () { o.remove(); }; document.body.appendChild(o);
   }
 
-  /* ---------- rest and food ---------- */
+  /* ---------- nearby ---------- */
   function openPlace(q) {
     var w = null; try { w = window.open("about:blank", "_blank"); } catch (e) { }
     var base = "https://www.google.com/maps/search/?api=1&query=";
-    function go(url) {
-      if (w && !w.closed) { try { w.opener = null; } catch (e) { } w.location.href = url; } else { window.location.href = url; }
-    }
+    function go(url) { if (w && !w.closed) { try { w.opener = null; } catch (e) { } w.location.href = url; } else window.location.href = url; }
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(function (pos) {
         go(base + encodeURIComponent(q + " near " + pos.coords.latitude.toFixed(3) + "," + pos.coords.longitude.toFixed(3)));
@@ -854,100 +1249,214 @@ if (typeof module !== "undefined" && module.exports) {
     } else go(base + encodeURIComponent(q + " near me"));
   }
 
+  /* ---------- settings ---------- */
+  function appChips(boxId, picked) {
+    $(boxId).innerHTML = PLATFORMS.map(function (p) {
+      var on = picked.indexOf(p) >= 0;
+      return '<button type="button" class="chip' + (on ? " pick" : "") + '" data-app="' + esc(p) + '" aria-pressed="' + on + '">' + (on ? "✓ " : "") + esc(p) + "</button>";
+    }).join("");
+  }
+  function renderSettings() {
+    if (document.activeElement !== $("sName")) $("sName").value = S.profile.name;
+    appChips("sApps", S.profile.apps);
+    $("sVeh").value = S.profile.veh;
+    if (document.activeElement !== $("taxPct")) $("taxPct").value = S.taxPct;
+  }
+
+  /* ---------- setup ---------- */
+  function openSetup() {
+    suStep = 1; suPicked = S.profile.apps.slice();
+    $("suName").value = S.profile.name; $("suVeh").value = S.profile.veh; $("suPct").value = S.taxPct;
+    appChips("suApps", suPicked); showStep(); $("setup").hidden = false;
+    setTimeout(function () { $("suName").focus(); }, 50);
+  }
+  function showStep() {
+    for (var i = 1; i <= 3; i++) $("su" + i).hidden = i !== suStep;
+    $("suStep").textContent = "Step " + suStep + " of 3";
+    var bars = document.querySelectorAll(".steps i"); for (i = 0; i < bars.length; i++) bars[i].classList.toggle("on", i < suStep);
+    $("suNext").textContent = suStep === 3 ? "Start" : "Next";
+  }
+  function setupNext() {
+    if (suStep === 2 && !suPicked.length) { toast("Pick at least one app."); return; }
+    if (suStep < 3) { suStep++; showStep(); return; }
+    S.profile.name = $("suName").value.trim().slice(0, 40);
+    S.profile.apps = PLATFORMS.filter(function (p) { return suPicked.indexOf(p) >= 0; });
+    S.profile.veh = vehOk($("suVeh").value);
+    var pc = parseFloat($("suPct").value); if (isFinite(pc) && pc >= 0 && pc <= 100) S.taxPct = pc;
+    finishSetup();
+    toast(S.profile.name ? "All set, " + S.profile.name + ". Add your first day when you finish a shift." : "All set. Add your first day when you finish a shift.", 5000);
+  }
+  function finishSetup() {
+    S.profile.setupDone = true; save(); $("setup").hidden = true;
+    $("fVeh").value = S.profile.veh; buildPlatForm(); renderAll();
+  }
+
   /* ---------- backup ---------- */
   function showBackupMsg() {
-    var m = $("bkMsg"); if (!m) return;
-    m.textContent = (storageOK ? "" : "This browser is not letting the app save. Use Download backup often. ") + "Days saved on this device: " + S.days.length + ". Last backup: " + (S.lastBackup ? ukDate(S.lastBackup) : "never") + ". Your data lives only on this device, so download a backup now and then.";
+    $("bkMsg").textContent = (storageOK ? "" : "This browser is not letting the app save. Download a backup now. ") + S.days.length + " entries on this device. Last backup: " + (S.lastBackup ? ukDate(S.lastBackup) : "never") + ". Your data lives only on this device, so keep a backup somewhere safe.";
   }
   function restore(file) {
     var fr = new FileReader();
     fr.onload = function () {
-      var o; try { o = JSON.parse(fr.result); } catch (e) { $("bkMsg").textContent = "That file is not a backup from this app."; return; }
-      if (!validBackup(o)) { $("bkMsg").textContent = "That file is not a backup from this app."; return; }
-      if (!window.confirm("Replace everything on this device with the backup?")) return;
-      var keep = clone(S); adopt(o);
+      var o; try { o = JSON.parse(fr.result); } catch (e) { $("bkMsg").textContent = "That file is not a Miles & Money backup."; return; }
+      if (!validBackup(o)) { $("bkMsg").textContent = "That file is not a Miles & Money backup."; return; }
+      if (!window.confirm("Replace everything on this device with the backup (" + o.days.length + " entries)?")) return;
+      var keep = clone(S); adopt(o); S.profile.setupDone = true;
       if (!save()) { S = keep; renderAll(); return; }
-      renderAll(); fillRules(); $("bkMsg").textContent = "Backup restored: " + S.days.length + " days."; toast("Backup restored.");
+      fillRules(); buildPlatForm(); renderAll(); $("bkMsg").textContent = "Backup restored: " + S.days.length + " entries."; toast("Backup restored.");
     };
     fr.onerror = function () { $("bkMsg").textContent = "Could not read that file."; };
     fr.readAsText(file);
   }
-
   function exportBackup() {
     S.lastBackup = todayISO(); save();
-    download("driverledger-backup-" + todayISO() + ".json", JSON.stringify(S), "application/json");
+    download("miles-and-money-backup-" + todayISO() + ".json", JSON.stringify(S), "application/json");
     renderAll(); toast("Backup downloaded. Keep the file safe.");
   }
+  function exportCsv() {
+    if (!S.days.length) { toast("No days to download yet."); return; }
+    download("miles-and-money-days-" + todayISO() + ".csv", String.fromCharCode(65279) + toCsv(S.days, S.taxPct), "text/csv");
+  }
 
-  function renderAll() { renderHome(); renderDays(); renderFuel(); renderRecs(); liveTotals(); showBackupMsg(); }
+  function renderAll() { renderPro(); renderOverview(); renderDays(); renderFuel(); renderRecs(); renderSettings(); liveTotals(); showBackupMsg(); if ($("t-tax").classList.contains("on")) renderTaxExtras(); }
 
   /* ---------- start ---------- */
   function init() {
     var hadData = load();
-    buildPlatGrid(); buildRules();
-    $("placeGrid").innerHTML = PLACES.map(function (p, i) { return '<button class="alt" data-place="' + i + '">' + esc(p[0]) + "</button>"; }).join("");
-    var fm = document.createElement("div"); fm.id = "fuelMsg"; $("fuelInfo").parentNode.insertBefore(fm, $("fuelInfo"));
-    $("fDate").value = todayISO(); $("gDate").value = todayISO(); $("rDate").value = todayISO();
-    setEditing(null); syncMethod(); renderAll();
-    $("tdBtn").onclick = function () { setEditing(null); clearForm(false); showTab("t-add"); };
-    $("wBtn").onclick = function () { showTab("t-add"); };
+    loadPro();
+    if (!P.trial) { P.trial = todayISO(); savePro(); }
+    if (hadData) save(); /* moves older DriverLedger data to the new key */
+    buildRules(); buildYearSelect();
+    $("placeGrid").innerHTML = PLACES.map(function (p, i) { return '<button class="alt sm" data-place="' + i + '">' + esc(p[0]) + "</button>"; }).join("");
+    $("gDate").value = todayISO(); $("rDate").value = todayISO();
+    buildPlatForm(); setEditing(null); fillForm(blankDay()); syncMethod(); renderAll();
+    if (!S.profile.setupDone) openSetup();
     if (!hadData && storageOK) {
       idbGet(function (json) {
         if (!json) return;
         try {
           var o = JSON.parse(json);
           if (o && typeof o === "object" && Array.isArray(o.days) && o.days.length && !S.days.length) {
-            adopt(o); if (save()) { fillRules(); renderAll(); toast("Your saved days were restored.", 6000); }
+            adopt(o); if (save()) { $("setup").hidden = true; fillRules(); buildPlatForm(); renderAll(); toast("Your saved days were restored.", 6000); }
           }
         } catch (e) { }
       });
     }
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () { });
     if (/^https?:$/.test(location.protocol)) {
       var lm = document.createElement("link"); lm.rel = "manifest"; lm.href = "manifest.webmanifest"; document.head.appendChild(lm);
       var la = document.createElement("link"); la.rel = "apple-touch-icon"; la.href = "icon-180.png"; document.head.appendChild(la);
       if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () { });
     }
 
-    document.querySelector("nav").addEventListener("click", function (e) { var b = e.target.closest("button[data-tab]"); if (b) showTab(b.getAttribute("data-tab")); });
+    document.querySelector("nav").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-tab]"); if (!b) return;
+      var id = b.getAttribute("data-tab");
+      if (id === "t-add" && !editingId) { var keep = $("fDate").value; if (!readForm().miles && !Object.keys(readForm().earn).length) fillForm(blankDay(keep || todayISO())); }
+      showTab(id);
+    });
+    document.body.addEventListener("click", function (e) {
+      var g = e.target.closest ? e.target.closest("[data-go]") : null;
+      if (g) { var to = g.getAttribute("data-go"); if (to === "t-add") { setEditing(null); clearForm(false); } showTab(to); return; }
+      var ed = e.target.closest ? e.target.closest("[data-edit]") : null;
+      if (ed) editDay(ed.getAttribute("data-edit"));
+    });
+    document.body.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var ed = e.target.closest && e.target.closest("[data-edit]"); if (ed) { e.preventDefault(); editDay(ed.getAttribute("data-edit")); }
+      if (e.target === $("dCard")) { e.preventDefault(); sel = today(); renderOverview(); }
+    });
+    $("dPrev").onclick = function () { shiftPeriod(-1); };
+    $("dNext").onclick = function () { shiftPeriod(1); };
+    $("dCard").onclick = function () { sel = today(); renderOverview(); };
+    $("pChips").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-p]"); if (!b) return;
+      var want = b.getAttribute("data-p");
+      if ((want === "month" || want === "taxyear") && !isPro()) { openPro(); return; }
+      period = want; renderOverview();
+    });
+
     $("t-add").addEventListener("input", liveTotals);
     $("btnSave").onclick = saveDay;
-    $("btnCancel").onclick = function () { setEditing(null); clearForm(true); };
+    $("btnCancel").onclick = function () { setEditing(null); clearForm(false); };
     $("btnCopy").onclick = copyLast;
-    $("dayList").addEventListener("click", dayClick);
-    $("undoBox").addEventListener("click", undoClick);
-    $("taxPct").addEventListener("input", function () {
-      var v = parseFloat($("taxPct").value);
-      if (isFinite(v) && v >= 0 && v <= 100) { S.taxPct = v; save(); renderHome(); liveTotals(); renderDays(); }
+    $("btnMoreApps").onclick = function () { showAllApps = true; buildPlatForm(); };
+
+    $("dayList").addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-del],[data-more]") : null; if (!b) return;
+      e.stopPropagation();
+      if (b.hasAttribute("data-more")) { showAllDays = true; renderDays(); }
+      else deleteDay(b.getAttribute("data-del"));
+    }, true);
+    $("undoBox").addEventListener("click", function (e) {
+      if (!e.target.closest("[data-undo]") || !lastDeleted) return;
+      S.days.push(lastDeleted); lastDeleted = null; $("undoBox").innerHTML = ""; save(); renderAll(); toast("Entry restored.");
     });
+    $("btnCsv2").onclick = exportCsv;
+
     $("xMethod").addEventListener("change", syncMethod); $("xVeh").addEventListener("change", syncMethod);
+    $("xYear").addEventListener("change", function () { renderTaxExtras(); $("xOut").innerHTML = ""; });
     $("btnUse").onclick = useDayTotals; $("btnEst").onclick = estimate;
     $("rulesGrid").addEventListener("input", function (e) {
       var k = e.target.getAttribute && e.target.getAttribute("data-rule"); if (!k) return;
-      var v = parseFloat(e.target.value); if (isFinite(v) && v >= 0) { S.rules[k] = v; save(); }
+      var v = parseFloat(e.target.value); if (isFinite(v) && v >= 0) { S.rules[k] = v; save(); renderOverview(); }
     });
-    $("btnRulesReset").onclick = function () { S.rules = clone(DEFAULT_RULES); save(); fillRules(); toast("Standard figures restored."); };
+    $("btnRulesReset").onclick = function () { S.rules = clone(DEFAULT_RULES); save(); fillRules(); renderOverview(); toast("2026/27 figures restored."); };
+
+    $("sName").addEventListener("input", function () { S.profile.name = $("sName").value.trim().slice(0, 40); save(); renderOverview(); });
+    $("sApps").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-app]"); if (!b) return;
+      var p = b.getAttribute("data-app"), i = S.profile.apps.indexOf(p);
+      if (i >= 0) { if (S.profile.apps.length === 1) { toast("Keep at least one app."); return; } S.profile.apps.splice(i, 1); } else S.profile.apps.push(p);
+      S.profile.apps = PLATFORMS.filter(function (x) { return S.profile.apps.indexOf(x) >= 0; });
+      save(); if (!editingId) buildPlatForm(); renderAll();
+    });
+    $("sVeh").addEventListener("change", function () { S.profile.veh = vehOk($("sVeh").value); save(); if (!editingId) $("fVeh").value = S.profile.veh; });
+    $("taxPct").addEventListener("input", function () {
+      var v = parseFloat($("taxPct").value);
+      if (isFinite(v) && v >= 0 && v <= 100) { S.taxPct = v; save(); renderOverview(); renderDays(); liveTotals(); }
+    });
+
     $("gLit").addEventListener("input", liveFill); $("gPpl").addEventListener("input", liveFill);
     $("btnFill").onclick = addFill;
     $("t-more").addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest("[data-fdel],[data-rdel],[data-addfuel],[data-place],[data-big]") : null; if (!b) return;
       if (b.hasAttribute("data-fdel")) { var fid = b.getAttribute("data-fdel"); S.fills = S.fills.filter(function (f) { return f.id !== fid; }); save(); renderFuel(); }
-      else if (b.hasAttribute("data-rdel")) { var rid = b.getAttribute("data-rdel"); S.recs = S.recs.filter(function (r) { return r.id !== rid; }); save(); renderRecs(); }
+      else if (b.hasAttribute("data-rdel")) { if (!window.confirm("Delete this receipt?")) return; var rid = b.getAttribute("data-rdel"); S.recs = S.recs.filter(function (r) { return r.id !== rid; }); save(); renderRecs(); }
       else if (b.hasAttribute("data-addfuel")) addFuelToDay(num(b.getAttribute("data-addfuel")), b.getAttribute("data-date"));
       else if (b.hasAttribute("data-place")) openPlace(PLACES[+b.getAttribute("data-place")][1]);
       else if (b.hasAttribute("data-big")) showBig(b.getAttribute("data-big"));
     });
     $("btnRec").onclick = addReceipt;
-    $("btnExpCsv").onclick = function () {
-      if (!S.days.length) { toast("No days to download yet."); return; }
-      download("driver-days-" + todayISO() + ".csv", String.fromCharCode(65279) + toCsv(S.days, S.taxPct), "text/csv");
-    };
+    $("btnExpCsv").onclick = exportCsv;
     $("btnExpJson").onclick = exportBackup; $("nudgeBtn").onclick = exportBackup;
     $("bkFile").addEventListener("change", function () { var f = $("bkFile").files[0]; if (f) restore(f); $("bkFile").value = ""; });
     $("btnWipe").onclick = function () {
       if (!window.confirm("Delete ALL your days, fuel, receipts and settings from this device? This cannot be undone.")) return;
-      S = freshState(); try { localStorage.removeItem(KEY); localStorage.removeItem(OLD_KEY); } catch (e) { } idbClear();
-      setEditing(null); clearForm(false); fillRules(); renderAll(); toast("Everything deleted.");
+      S = freshState(); try { localStorage.removeItem(KEY); OLD_KEYS.forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { }
+      idbDo(function (st) { st.clear(); });
+      setEditing(null); buildPlatForm(); clearForm(false); fillRules(); renderAll(); toast("Everything deleted."); openSetup();
     };
+    $("btnSetupAgain").onclick = openSetup;
+    document.body.addEventListener("click", function (e) { var b = e.target.closest ? e.target.closest("[data-pro]") : null; if (b) { e.preventDefault(); openPro(); } });
+    $("proBuy").onclick = buyPro; $("proAct").onclick = activatePro; $("proClose").onclick = closePro; $("proRemove").onclick = removePro;
+    $("proKey").addEventListener("keydown", function (e) { if (e.key === "Enter") activatePro(); });
+    $("pro").addEventListener("click", function (e) { if (e.target === $("pro")) closePro(); });
+    recheckPro();
+    window.addEventListener("online", recheckPro);
+
+    $("suNext").onclick = setupNext;
+    $("suSkip").onclick = function () { finishSetup(); };
+    $("suName").addEventListener("keydown", function (e) { if (e.key === "Enter") setupNext(); });
+    $("suApps").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-app]"); if (!b) return;
+      var p = b.getAttribute("data-app"), i = suPicked.indexOf(p);
+      if (i >= 0) suPicked.splice(i, 1); else suPicked.push(p);
+      appChips("suApps", suPicked);
+    });
+    document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; if (!$("pro").hidden) closePro(); else if (!$("setup").hidden) finishSetup(); });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) { var t = today(); var was = $("fDate").getAttribute("data-day"); if (isoOf(t) !== was) { if (isoOf(sel) === was) sel = t; $("fDate").setAttribute("data-day", isoOf(t)); renderOverview(); } } });
+    $("fDate").setAttribute("data-day", todayISO());
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
