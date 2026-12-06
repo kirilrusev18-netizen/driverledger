@@ -1,6 +1,6 @@
 # Miles & Money — launch checklist
 
-Free app + **Pro** upgrade for a **one-off £2.99** (no subscription). No server is needed. Payments run through **Polar** (polar.sh).
+Free app + **Pro** upgrade for a **one-off $3.99** (no subscription). No server is needed. Payments run through **Polar** (polar.sh).
 Polar is the "merchant of record": it takes the payment, handles UK VAT and other sales taxes, emails receipts and licence keys, and pays you out.
 Polar's fee was about 4% + 40¢ per sale with no monthly fee when this was written. Check polar.sh/pricing.
 
@@ -24,7 +24,7 @@ Polar's fee was about 4% + 40¢ per sale with no monthly fee when this was writt
 2. **Finance / Payouts:** connect your bank account through Polar's payout setup (it uses Stripe). You'll be asked for photo ID.
 3. **Benefits → New benefit → License Keys.** Name it "Miles & Money Pro licence", set **activation limit 3**
    (phone, tablet, new phone). Leave "expires" off, so the key works forever.
-4. **Products → New product:** "Miles & Money Pro", **one-time purchase**, £2.99.
+4. **Products → New product:** "Miles & Money Pro", **one-time purchase**, $3.99.
    If Polar doesn't offer pounds, use $3.99 and change `price` in `index.html` to match.
    Attach the licence key benefit to the product. Publish.
 5. **Checkout links → New link** for the product and copy it.
