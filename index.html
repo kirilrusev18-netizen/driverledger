@@ -442,7 +442,7 @@ a{color:var(--brand)}
     <div id="proBuyBox">
       <div class="price" id="proPrice"></div>
       <div class="note" id="proPriceNote"></div>
-      <button id="proBuy">Buy Pro for $3.99</button>
+      <button id="proBuy">Buy Pro for £3.99</button>
     </div>
     <label for="proKey">Already bought? Enter your licence key</label>
     <input id="proKey" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="From your purchase email">
@@ -472,7 +472,7 @@ var PRO = {
   benefitId: "6cd8734f-0abb-4b67-883e-3bbd131367fb",            /* Polar > Benefits > your licence key benefit: its ID (optional, recommended) */
   sandbox: false,           /* true while testing with Polar's sandbox (test payments) */
   proxyUrl: "",             /* optional: your Cloudflare Worker address, see worker/licence-proxy.js */
-  price: "$3.99",
+  price: "£3.99",
   priceNote: "One payment. Yours forever. No subscription.",
   trialDays: 14,
   recheckDays: 3
@@ -781,7 +781,7 @@ if (typeof module !== "undefined" && module.exports) {
     var tn = $("trialNudge");
     if (!P.ok && P.trial && t <= 3) {
       tn.style.display = "";
-      tn.innerHTML = (t > 0 ? "<b>Your Pro trial ends in " + t + (t === 1 ? " day" : " days") + ".</b> " : "<b>Your Pro trial has ended.</b> ") + "Keep real £ per hour by app, tax estimates and more for a one-off $3.99. Your days stay free forever.<br><button class=\"sm\" data-pro=\"1\">See Pro</button>";
+      tn.innerHTML = (t > 0 ? "<b>Your Pro trial ends in " + t + (t === 1 ? " day" : " days") + ".</b> " : "<b>Your Pro trial has ended.</b> ") + "Keep real £ per hour by app, tax estimates and more for a one-off £3.99. Your days stay free forever.<br><button class=\"sm\" data-pro=\"1\">See Pro</button>";
     } else tn.style.display = "none";
   }
 
