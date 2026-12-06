@@ -126,6 +126,8 @@ a{color:var(--brand)}
 .locked .blurme{filter:blur(6px);opacity:.55;pointer-events:none;user-select:none}
 .lockover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;gap:4px}
 .lockover b{font-size:18px}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;margin:4px 6px 4px 0;border-radius:14px;background:var(--card2);color:var(--ink);border:1px solid var(--fieldline);font-weight:800;font-size:15px;text-decoration:none}
+.pbtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .lockbtn{background:none;border:0;color:var(--brand);font-weight:800;padding:0;margin:0;min-height:0;font-size:15px}
 .probadge{font-size:12px;font-weight:900;letter-spacing:.06em;padding:4px 9px;border-radius:999px;background:#173a28;color:var(--brand);border:1px solid #2a6b47;cursor:pointer;min-height:0;margin:0}
 .feat{list-style:none;padding:0;margin:14px 0}
@@ -346,7 +348,7 @@ a{color:var(--brand)}
 
   <h2>Find nearby</h2>
   <div class="card">
-    <div class="note">Opens Google Maps near you. Your location is only used when you tap.</div>
+    <div class="note" id="placeLoc"></div>
     <div id="placeGrid"></div>
   </div>
 
@@ -883,6 +885,7 @@ if (typeof module !== "undefined" && module.exports) {
     var bs = document.querySelectorAll("nav button");
     for (i = 0; i < bs.length; i++) { var on = bs[i].getAttribute("data-tab") === id; bs[i].classList.toggle("on", on); if (on) bs[i].setAttribute("aria-current", "page"); else bs[i].removeAttribute("aria-current"); }
     if (id === "t-tax") renderTaxExtras();
+    if (id === "t-more") locateIfAllowed();
     window.scrollTo(0, 0);
   }
   function setHidden(el, hide) { if (!el) return; el.style.display = hide ? "none" : ""; var p = el.previousElementSibling; if (p && p.tagName === "LABEL") p.style.display = hide ? "none" : ""; }
@@ -1238,15 +1241,37 @@ if (typeof module !== "undefined" && module.exports) {
   }
 
   /* ---------- nearby ---------- */
-  function openPlace(q) {
-    var w = null; try { w = window.open("about:blank", "_blank"); } catch (e) { }
-    var base = "https://www.google.com/maps/search/?api=1&query=";
-    function go(url) { if (w && !w.closed) { try { w.opener = null; } catch (e) { } w.location.href = url; } else window.location.href = url; }
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(function (pos) {
-        go(base + encodeURIComponent(q + " near " + pos.coords.latitude.toFixed(3) + "," + pos.coords.longitude.toFixed(3)));
-      }, function () { go(base + encodeURIComponent(q + " near me")); }, { enableHighAccuracy: false, timeout: 7000, maximumAge: 600000 });
-    } else go(base + encodeURIComponent(q + " near me"));
+  /* Each place is a plain link, so it opens Google Maps straight away: no blank page, no popup blocking.
+     Without our own location, Google Maps searches near the user itself. With it (only after the user asks,
+     or if they already allowed it), the map is centred on them. The location is never saved. */
+  var placeCoords = "";
+  function placeUrl(q) {
+    return placeCoords ? "https://www.google.com/maps/search/" + encodeURIComponent(q) + "/@" + placeCoords + ",15z"
+      : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q + " near me");
+  }
+  function renderPlaces(msg) {
+    $("placeGrid").innerHTML = PLACES.map(function (p) { return '<a class="pbtn" target="_blank" rel="noopener" href="' + esc(placeUrl(p[1])) + '">' + esc(p[0]) + "</a>"; }).join("");
+    $("placeLoc").innerHTML = msg ? esc(msg) : placeCoords
+      ? 'Showing places around you. <button class="link" data-loc="1">Update my location</button>'
+      : 'Tap a place to open Google Maps near you. <button class="link" data-loc="1">Use my exact location</button> for more accurate results.';
+  }
+  function locate(quiet) {
+    if (!navigator.geolocation) { if (!quiet) toast("This phone cannot share its location. Google Maps will still search near you."); return; }
+    if (!quiet) renderPlaces("Finding you… (allow location if your phone asks)");
+    var done = false;
+    function finish(ok, note) { if (done) return; done = true; clearTimeout(timer); renderPlaces(); if (!quiet && note) toast(note, ok ? 3500 : 6000); }
+    var timer = setTimeout(function () { finish(false, "Could not find your location. Google Maps will still search near you."); }, 20000);
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      placeCoords = pos.coords.latitude.toFixed(4) + "," + pos.coords.longitude.toFixed(4);
+      finish(true, "Location found. Tap a place to open the map.");
+    }, function (err) {
+      finish(false, err && err.code === 1 ? "Location is switched off for this app. Google Maps will still search near you. To allow it, check your phone's location settings for your browser." : "Could not find your location. Google Maps will still search near you.");
+    }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+  }
+  /* if the user already allowed location, centre the links on them without asking again */
+  function locateIfAllowed() {
+    if (placeCoords || !navigator.permissions || !navigator.permissions.query) return;
+    navigator.permissions.query({ name: "geolocation" }).then(function (st) { if (st.state === "granted") locate(true); }).catch(function () { });
   }
 
   /* ---------- settings ---------- */
@@ -1327,7 +1352,7 @@ if (typeof module !== "undefined" && module.exports) {
     if (!P.trial) { P.trial = todayISO(); savePro(); }
     if (hadData) save(); /* moves older DriverLedger data to the new key */
     buildRules(); buildYearSelect();
-    $("placeGrid").innerHTML = PLACES.map(function (p, i) { return '<button class="alt sm" data-place="' + i + '">' + esc(p[0]) + "</button>"; }).join("");
+    renderPlaces();
     $("gDate").value = todayISO(); $("rDate").value = todayISO();
     buildPlatForm(); setEditing(null); fillForm(blankDay()); syncMethod(); renderAll();
     if (!S.profile.setupDone) openSetup();
@@ -1420,11 +1445,11 @@ if (typeof module !== "undefined" && module.exports) {
     $("gLit").addEventListener("input", liveFill); $("gPpl").addEventListener("input", liveFill);
     $("btnFill").onclick = addFill;
     $("t-more").addEventListener("click", function (e) {
-      var b = e.target.closest ? e.target.closest("[data-fdel],[data-rdel],[data-addfuel],[data-place],[data-big]") : null; if (!b) return;
+      var b = e.target.closest ? e.target.closest("[data-fdel],[data-rdel],[data-addfuel],[data-loc],[data-big]") : null; if (!b) return;
       if (b.hasAttribute("data-fdel")) { var fid = b.getAttribute("data-fdel"); S.fills = S.fills.filter(function (f) { return f.id !== fid; }); save(); renderFuel(); }
       else if (b.hasAttribute("data-rdel")) { if (!window.confirm("Delete this receipt?")) return; var rid = b.getAttribute("data-rdel"); S.recs = S.recs.filter(function (r) { return r.id !== rid; }); save(); renderRecs(); }
       else if (b.hasAttribute("data-addfuel")) addFuelToDay(num(b.getAttribute("data-addfuel")), b.getAttribute("data-date"));
-      else if (b.hasAttribute("data-place")) openPlace(PLACES[+b.getAttribute("data-place")][1]);
+      else if (b.hasAttribute("data-loc")) locate(false);
       else if (b.hasAttribute("data-big")) showBig(b.getAttribute("data-big"));
     });
     $("btnRec").onclick = addReceipt;
