@@ -25,7 +25,7 @@ const out = []; const check = (n, ok, x) => out.push((ok ? 'PASS ' : 'FAIL ') + 
   p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept());
   const cfg = async () => {};
   await p.goto('http://localhost:8767/');
-  await p.evaluate(() => { localStorage.setItem('milesmoney.v1', JSON.stringify({ v: 2, profile: { name: 'Sam', apps: ['Uber Eats'], veh: 'car', setupDone: true }, days: [{ id: 'a', date: '2026-12-01', miles: 50, earn: { 'Uber Eats': 90 }, hrs: { 'Uber Eats': 5 }, fuel: 10 }] })); localStorage.setItem('milesmoney.pro', JSON.stringify({ trial: '2026-10-01' })); });
+  await p.evaluate(() => { localStorage.setItem('milesmoney.v1', JSON.stringify({ v: 2, profile: { name: 'Sam', apps: ['Uber Eats'], veh: 'car', setupDone: true }, days: [{ id: 'a', date: (d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'))(new Date()), miles: 50, earn: { 'Uber Eats': 90 }, hrs: { 'Uber Eats': 5 }, fuel: 10 }] })); localStorage.setItem('milesmoney.pro', JSON.stringify({ trial: '2026-10-01' })); });
   await p.reload();
   await p.click('#proBadge');
   check('real checkout link and IDs set', await p.evaluate(() => PRO.checkoutUrl.startsWith('https://buy.polar.sh/') && PRO.organizationId.length === 36 && PRO.benefitId.length === 36 && PRO.sandbox === false));

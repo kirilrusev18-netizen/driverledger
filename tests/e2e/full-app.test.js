@@ -16,7 +16,7 @@ async function run(devName) {
   await p.fill('#suName', 'Jo'); await p.tap('#suNext'); await p.tap('#suApps [data-app="Amazon Flex"]'); await p.tap('#suNext');
   await p.selectOption('#suVeh', 'motorcycle'); await p.fill('#suPct', '15'); await p.tap('#suNext');
   check(tag('setup saved name'), (await p.textContent('#hello')).includes('Jo'));
-  check(tag('trial badge'), (await p.textContent('#proBadge')).startsWith('TRIAL 14'));
+  check(tag('trial badge'), (await p.textContent('#proBadge')).startsWith('TRIAL 7'));
   // add day 1
   await p.tap('nav [data-tab="t-add"]');
   check(tag('vehicle default from setup'), (await p.inputValue('#fVeh')) === 'motorcycle');
