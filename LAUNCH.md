@@ -7,7 +7,7 @@ Polar's fee was about 4% + 40¢ per sale with no monthly fee when this was writt
 > Lemon Squeezy was the first choice but is closing: no new sign-ups since 16 Nov 2026, and payments stop 31 Mar 2027.
 
 ## What's free and what's Pro
-| Free forever | Pro (14-day free trial for every new user) |
+| Free forever | Pro (7-day free trial for every new user) |
 |---|---|
 | Log unlimited days, edit, delete | Real £ per hour **by app** |
 | This week / last week totals, take-home, £/hour | Month and tax-year totals + 8-week chart |

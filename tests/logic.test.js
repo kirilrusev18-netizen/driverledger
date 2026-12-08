@@ -72,6 +72,7 @@ t("Pro trial and licence product check", () => {
   assert.strictEqual(L.trialDaysLeft("2026-11-25", 14, now), 4);
   assert.strictEqual(L.trialDaysLeft("2026-10-01", 14, now), 0);
   assert.strictEqual(L.trialDaysLeft("", 14, now), 0);
+  assert.strictEqual(L.trialDaysLeft("2026-12-01", 7, now), 3); // 7-day trial started Tue 1 Dec
   const cfg = { organizationId: "org1", benefitId: "ben1" };
   const ok = { status: "granted", organization_id: "org1", benefit_id: "ben1", expires_at: null };
   assert.ok(L.licenceOk(ok, cfg, now));

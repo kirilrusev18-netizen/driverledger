@@ -29,7 +29,7 @@ A free app for UK delivery drivers (Uber Eats, Deliveroo, Just Eat, Amazon Flex,
 | `marketing/tools/` | Scripts that made the videos and images, to re-make them after app changes |
 
 ## Key settings (in `index.html`)
-- **Pro shop:** the `PRO` block near the top of the script (checkout link, Polar organisation ID, licence benefit ID, price `£3.99`, 14-day trial).
+- **Pro shop:** the `PRO` block near the top of the script (checkout link, Polar organisation ID, licence benefit ID, price `£3.99`, 7-day trial).
 - **Tax figures:** `DEFAULT_RULES` (2026/27: personal allowance £12,570, 20/40/45%, Class 4 NI 6%/2%, 55p/25p mileage, motorbike 24p, £1,000 trading allowance, minimum wage £12.71). **Update every April.**
 - **Delivery apps list:** `PLATFORMS`.
 - **Find nearby places:** `PLACES`.
