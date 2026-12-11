@@ -1,4 +1,4 @@
-# Miles & Money
+# Progetto 1 – Miles & Money
 
 A free app for UK delivery drivers (Uber Eats, Deliveroo, Just Eat, Amazon Flex, Evri, DPD and more), with a **£3.99 one-off Pro upgrade**.
 
@@ -6,12 +6,19 @@ A free app for UK delivery drivers (Uber Eats, Deliveroo, Just Eat, Amazon Flex,
 - **Shop (Polar):** https://buy.polar.sh/polar_cl_8BJKWrOlwO4Q1RXgfmSmVfIeF3itBpqQDC8bN1CMfp8
 - **Privacy policy:** https://kirilrusev18-netizen.github.io/driverledger/privacy.html
 
-## Where things stand (6 December 2026)
+## Where things stand (11 December 2026, project paused here)
 - ✅ App live on GitHub Pages and tested on iPhone and Android
-- ✅ Pro (£3.99 one-off) sold through Polar, and a real test purchase worked
+- ✅ Pro £3.99 one-off through Polar; **free trial is 7 days** (was 14), with a reminder in the last 3 days
 - ✅ Find nearby (food, toilets, parking…) fixed and tested on a phone
-- ✅ Launch content made: 3 videos, 3 graphics, 4 screenshots, posts for 2 weeks
-- ⏭️ Next: post the content (see `marketing/POSTS.md`), then January tax-season push
+- ✅ 6 videos made (`marketing/videos/`). Posted on TikTok: the tour, the story video and the 8-second hook
+- ✅ First Facebook posts made in 2 driver groups (10 Dec)
+- 📊 Results so far: TikTok story video 520 views, but average watch 2.9s. Lesson: text must be on screen from the very first frame, keep videos 8–10s, real phone footage beats animation. Polar sales: £0 so far (trials still running)
+- ⏭️ **When we come back:**
+  1. Check TikTok numbers for the 8-second video and Polar → Orders
+  2. Keep posting in Facebook groups (2–3 a day, Version A/B texts in `marketing/POSTS.md`) and cross-post videos to Instagram Reels, YouTube Shorts and Facebook Reels
+  3. Film 3 real seconds from the car; Claude turns it into a short video
+  4. Optional: free visitor counting (GoatCounter, needs your own free account), Google Play listing ($25 once)
+  5. January tax-season content (deadline 31 January), the best month to sell
 
 ## What's in this folder
 | Path | What it is |
@@ -23,7 +30,7 @@ A free app for UK delivery drivers (Uber Eats, Deliveroo, Just Eat, Amazon Flex,
 | `worker/licence-proxy.js` | Optional relay if browsers ever can't reach Polar (not needed now) |
 | `tests/logic.test.js` | Checks the maths: tax, NI, mileage, weeks, CSV |
 | `tests/e2e/` | Full browser tests: whole app, Pro purchase, Find nearby |
-| `marketing/videos/` | 3 vertical adverts (no sound; add music when posting) |
+| `marketing/videos/` | 6 vertical adverts (no sound; add music when posting). Best style: video-6, 8 seconds |
 | `marketing/graphics/`, `marketing/screenshots/` | Images for posts (sample data) |
 | `marketing/POSTS.md` | All posts, captions, scripts and the posting plan |
 | `marketing/tools/` | Scripts that made the videos and images, to re-make them after app changes |
